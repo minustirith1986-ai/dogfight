@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="DOGFIGHT RT" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<title>DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) v1.91</title>
+<title>DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) v1.92</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%2309090b%22%2F%3E%3Cpath%20d%3D%22M28.5%2051%20L27.5%2060%20L31%2052%20Z%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M35.5%2051%20L36.5%2060%20L33%2052%20Z%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M32%206%20L34%2011.5%20L34.6%2017%20L38%2019.5%20L38.4%2024.5%20L54%2038%20L54%2041.8%20L40%2045.5%20L37.8%2043.8%20L47.5%2051.5%20L41.8%2056%20L35.6%2050%20L34.6%2052%20L33.2%2050%20L32.8%2054.5%20L31.2%2054.5%20L30.8%2050%20L29.4%2052%20L28.4%2050%20L22.2%2056%20L16.5%2051.5%20L26.2%2043.8%20L24%2045.5%20L10%2041.8%20L10%2038%20L25.6%2024.5%20L26%2019.5%20L29.4%2017%20L30%2011.5%20Z%22%20fill%3D%22%231e293b%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2010.5%20L33.6%2014%20L32%2019%20L30.4%2014%20Z%22%20fill%3D%22%230ea5e9%22%20stroke%3D%22%23bae6fd%22%20stroke-width%3D%220.8%22%2F%3E%3Cline%20x1%3D%2228.2%22%20y1%3D%2239.5%22%20x2%3D%2226.2%22%20y2%3D%2249.5%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2235.8%22%20y1%3D%2239.5%22%20x2%3D%2237.8%22%20y2%3D%2249.5%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
   :root {
@@ -136,16 +136,33 @@
     display: flex; align-items: center; justify-content: flex-end; gap: 6px;
   }
   .topbar.collapsed {
-    padding: 3px 8px;
+    flex-wrap: nowrap;
+    padding: 2px 6px;
     gap: 6px;
+    margin-bottom: 4px;
   }
+  .topbar.collapsed .brand { gap: 5px; min-width: 0; flex: 1; overflow: hidden; }
+  .topbar.collapsed .brand svg { width: 20px; height: 20px; border-radius: 4px; }
+  .topbar.collapsed .brand > div { min-width: 0; overflow: hidden; }
   .topbar.collapsed .brand-tag,
   .topbar.collapsed .brand .sub,
   .topbar.collapsed .actions { display: none; }
-  .topbar.collapsed .brand h1 { font-size: 11px; letter-spacing: 0.04em; }
+  .topbar.collapsed .brand h1 {
+    font-size: 10px; letter-spacing: 0.02em; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; line-height: 1;
+  }
+  .topbar.collapsed .brand h1 span { font-size: 8.5px !important; padding: 0 4px !important; margin-left: 2px; }
+  .topbar.collapsed .topbar-handle { flex-shrink: 0; }
+  .topbar.collapsed .topbar-handle button { padding: 1px 6px; font-size: 8.5px; line-height: 1.2; }
+  #view-arena { padding: 4px 6px 6px; margin-bottom: 6px; }
+  #view-arena .hud-bar { gap: 3px; padding-bottom: 4px; margin-bottom: 4px; }
+  #view-arena .team-badge { padding: 2px 5px; }
+  #view-arena .timer-box { padding: 2px 5px; }
+  #view-arena .actions { gap: 3px; }
+  #view-arena .actions button { padding: 3px 7px; font-size: 9.5px; }
   .hidden { display: none !important; }
 
-  .app-shell { max-width: 960px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .app-shell { max-width: 960px; margin: 0 auto; padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
 
   .panel {
     background: var(--bg-panel);
@@ -243,7 +260,7 @@
 
   .canvas-wrap {
     position: relative; width: 100%; max-width: 450px;
-    aspect-ratio: 9 / 16; max-height: 78vh;
+    aspect-ratio: 9 / 16; max-height: 82vh; max-height: calc(100dvh - 108px);
     margin: 0 auto; border: 2px solid var(--border-strong);
     overflow: hidden; background: var(--canvas-bg);
   }
@@ -437,7 +454,7 @@
     <div class="brand">
       <svg width="34" height="34" style="flex-shrink:0;display:block;border-radius:7px;" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#09090b"/><path d="M28.5 51 L27.5 60 L31 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M35.5 51 L36.5 60 L33 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M32 6 L34 11.5 L34.6 17 L38 19.5 L38.4 24.5 L54 38 L54 41.8 L40 45.5 L37.8 43.8 L47.5 51.5 L41.8 56 L35.6 50 L34.6 52 L33.2 50 L32.8 54.5 L31.2 54.5 L30.8 50 L29.4 52 L28.4 50 L22.2 56 L16.5 51.5 L26.2 43.8 L24 45.5 L10 41.8 L10 38 L25.6 24.5 L26 19.5 L29.4 17 L30 11.5 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 10.5 L33.6 14 L32 19 L30.4 14 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="0.8"/><line x1="28.2" y1="39.5" x2="26.2" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/><line x1="35.8" y1="39.5" x2="37.8" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/></svg>
       <div>
-        <h1>DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) <span style="font-size:11px;font-weight:800;padding:1px 6px;border:1.5px solid var(--border-strong);background:var(--bg-sub);vertical-align:middle;">v1.91</span></h1>
+        <h1>DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) <span style="font-size:11px;font-weight:800;padding:1px 6px;border:1.5px solid var(--border-strong);background:var(--bg-sub);vertical-align:middle;">v1.92</span></h1>
         <div class="sub">120S SCORE · 18 JETS (1★–3★) · 20★ FREE BUDGET</div>
       </div>
     </div>
@@ -547,7 +564,7 @@
   </main>
 
   <footer class="credit">
-    DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) v1.91 · DEVELOPER: MR. JEERAYOS SINTHUWONGSANON
+    DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle) v1.92 · DEVELOPER: MR. JEERAYOS SINTHUWONGSANON
   </footer>
 </div>
 
@@ -558,7 +575,7 @@
       <svg width="56" height="56" style="flex-shrink:0;display:block;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,0.18);" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#09090b"/><path d="M28.5 51 L27.5 60 L31 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M35.5 51 L36.5 60 L33 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M32 6 L34 11.5 L34.6 17 L38 19.5 L38.4 24.5 L54 38 L54 41.8 L40 45.5 L37.8 43.8 L47.5 51.5 L41.8 56 L35.6 50 L34.6 52 L33.2 50 L32.8 54.5 L31.2 54.5 L30.8 50 L29.4 52 L28.4 50 L22.2 56 L16.5 51.5 L26.2 43.8 L24 45.5 L10 41.8 L10 38 L25.6 24.5 L26 19.5 L29.4 17 L30 11.5 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 10.5 L33.6 14 L32 19 L30.4 14 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="0.8"/><line x1="28.2" y1="39.5" x2="26.2" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/><line x1="35.8" y1="39.5" x2="37.8" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/></svg>
     </div>
     <div style="display:flex;justify-content:center;gap:8px;align-items:center;">
-      <span class="quota-pill">REAL-TIME BATTLE · v1.91</span>
+      <span class="quota-pill">REAL-TIME BATTLE · v1.92</span>
     </div>
     <h2 id="welcome-title" style="margin:0;font-family:var(--font-mono);font-size:18px;letter-spacing:0.05em;">DOGFIGHT: TACTICAL SQUADRON (Real-Time Battle)</h2>
     <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);line-height:1.6;">
@@ -898,7 +915,7 @@ function applyArchetypePrios(team, archId) {
   }
   tac.prios.lead = normPrio(prof.lead);
   ['interceptor1','interceptor2','interceptor3','interceptor4'].forEach(k => { tac.prios[k] = normPrio(prof.int); });
-  // JAM, SUP, BMB do not use target priority slots in v1.91
+  // JAM, SUP, BMB do not use target priority slots in v1.92
 }
 function getUnitPrioList(u) {
   const tac = teamTactics[u.team];
@@ -2025,7 +2042,7 @@ function fireProjectile(src, dst, mode, isReFire) {
     life: mode === 'wvr' ? 0.95 : 2.9
   });
   if (Math.random() < 0.55) playSfx('msl');
-  // v1.91 DOUBLE-TAP ×2: Launch-time twin homing missile salvo (free extra missile, drains CM/armor/intercepts faster)
+  // v1.92 DOUBLE-TAP ×2: Launch-time twin homing missile salvo (free extra missile, drains CM/armor/intercepts faster)
   if (!isReFire && (mode === 'wvr' || mode === 'bvr') && src && dst && dst.alive) {
     const dtUpg = hasUpg(src.team, 'doubletap') ? 0.15 : 0;
     const hasF14 = sim.units.some(a => a.team === src.team && a.alive && a.passive === 'wvr_dt10');
@@ -2236,7 +2253,7 @@ function applyDamage(target, rawDmg, mode, src, pierceCm, pierceEcm, isReFire) {
     _checkCounterFire(target, src, mode);
     return;
   }
-  // v1.91 2★ ECM SUITE (team-wide BVR passive MISS, 2/2, 6.0s reload)
+  // v1.92 2★ ECM SUITE (team-wide BVR passive MISS, 2/2, 6.0s reload)
   if (mode === 'bvr' && hasUpg(target.team, 'ecmsuite') && sim[target.team] && (sim[target.team].ecmSuiteChg || 0) > 0) {
     const tSt = sim[target.team];
     tSt.ecmSuiteChg--;
@@ -2251,7 +2268,7 @@ function applyDamage(target, rawDmg, mode, src, pierceCm, pierceEcm, isReFire) {
     _checkCounterFire(target, src, mode);
     return;
   }
-  // v1.91 2★ DIRCM POD (team-wide WVR passive MISS, 2/2, 6.0s reload, laser zap)
+  // v1.92 2★ DIRCM POD (team-wide WVR passive MISS, 2/2, 6.0s reload, laser zap)
   if (mode === 'wvr' && hasUpg(target.team, 'dircmpod') && sim[target.team] && (sim[target.team].dircmChg || 0) > 0) {
     const tSt = sim[target.team];
     tSt.dircmChg--;
@@ -2497,7 +2514,7 @@ function stepSim(dt) {
         if (st[prefix + 'Cd'] > 0) st[prefix + 'Cd'] = Math.max(0, st[prefix + 'Cd'] - dt);
       };
       tickMag('aegisInt', 5); tickMag('aegisWvr', 4); tickMag('aegisGun', 4);
-      // v1.91 Half-Field BMB Alert: detect enemy BMB crossing midfield into allied half; hold non-BMB fire and reload partial mags until BMB enters 150px dome or retreats/dies
+      // v1.92 Half-Field BMB Alert: detect enemy BMB crossing midfield into allied half; hold non-BMB fire and reload partial mags until BMB enters 150px dome or retreats/dies
       const enemyBmbAirborne = sim.units.filter(e => e && e.alive && e.team !== tm && isBomberKey(e.role) && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel');
       const enemyBmbHalf = enemyBmbAirborne.some(e => tm === 'blue' ? (e.y >= sim.h * 0.5) : (e.y <= sim.h * 0.5));
       const enemyBmbInDome = enemyBmbAirborne.some(e => Math.hypot(e.x - hq.x, e.y - hq.y) <= AEGIS_RNG);
@@ -2628,7 +2645,7 @@ function stepSim(dt) {
         }
       }
     }
-    // v1.91 2★ ECM SUITE (BVR 2/2, 6.0s reload) & DIRCM POD (WVR 2/2, 6.0s reload)
+    // v1.92 2★ ECM SUITE (BVR 2/2, 6.0s reload) & DIRCM POD (WVR 2/2, 6.0s reload)
     if (st.ecmSuiteRld > 0) {
       st.ecmSuiteRld = Math.max(0, st.ecmSuiteRld - dt);
       if (st.ecmSuiteRld <= 0) st.ecmSuiteChg = 2;
@@ -2699,7 +2716,7 @@ function stepSim(dt) {
     if (j.life <= 0) sim.jamRings.splice(i, 1);
   }
 
-  // v1.91 Mid-Map Stealth Flying-Wing Capture Drone (44px KC-130 ring, 2.0s invulnerable orbit, 1 SUP instant + 5.0s lock/SUP #2, +1 CTRL pt/s)
+  // v1.92 Mid-Map Stealth Flying-Wing Capture Drone (44px KC-130 ring, 2.0s invulnerable orbit, 1 SUP instant + 5.0s lock/SUP #2, +1 CTRL pt/s)
   if (sim.midDrone && sim.time >= 4.0) {
     const md = sim.midDrone;
     const cx = sim.w / 2, cy = sim.h / 2;
@@ -2799,7 +2816,7 @@ function stepSim(dt) {
         const isBmbTg = isBomberKey(tg.role);
         const isJamTg = isJammerKey(tg.role);
         if (isJamTg) {
-          // v1.91 SUP drone refills FUEL + repairs +2 bulletHp for JAM (cancels RTB)
+          // v1.92 SUP drone refills FUEL + repairs +2 bulletHp for JAM (cancels RTB)
           const addFuel = tg.maxFuel - tg.fuel;
           tg.fuel = tg.maxFuel;
           const repHp = (tg.bulletHp < tg.maxBulletHp) ? Math.min(2, tg.maxBulletHp - tg.bulletHp) : 0;
@@ -2813,7 +2830,7 @@ function stepSim(dt) {
           spawnExplosion(tg.x, tg.y, '#38bdf8', 8);
           addText(tg.x, tg.y - 14, repHp > 0 ? `JAM FUEL +${repHp}HP` : 'JAM FUEL REFILL', '#7c3aed');
         } else if (isBmbTg) {
-          // v1.91 SUP drone refills CM + repairs +2 bulletHp for BMB (no bombs, fuel, or armor; never cancels BMB RTB)
+          // v1.92 SUP drone refills CM + repairs +2 bulletHp for BMB (no bombs, fuel, or armor; never cancels BMB RTB)
           const addF = tg.maxFlare - tg.flare;
           const addC = tg.maxChaff - tg.chaff;
           tg.flare = tg.maxFlare;
@@ -2872,7 +2889,7 @@ function stepSim(dt) {
     }
   }
 
-  // v1.91 FINISH! Hunter Assignment: 1 closest ready LEAD/INT with AIR MG ammo per injured enemy (bulletHp <= 2, incl. RTB)
+  // v1.92 FINISH! Hunter Assignment: 1 closest ready LEAD/INT with AIR MG ammo per injured enemy (bulletHp <= 2, incl. RTB)
   const finishAssignments = new Map();
   for (const tm of ['blue', 'red']) {
     const eTeam = tm === 'blue' ? 'red' : 'blue';
@@ -3047,7 +3064,7 @@ function stepSim(dt) {
         const armorRepaired = (!u.isInitialLaunch && ((isBomberKey(u.role) && u.hp < u.maxHp) || (isLeadKey(u.role) && !u.armorShield)));
         if (!u.isInitialLaunch && isBomberKey(u.role)) u.hp = u.maxHp;
         if (u.role === 'lead') { u.armorCharges = Math.max(1, u.armorCharges || 0); u.armorShield = true; }
-        // v1.91 BMB dual-pair takeoff sync + JAM ready gate (parked invulnerably on runway)
+        // v1.92 BMB dual-pair takeoff sync + JAM ready gate (parked invulnerably on runway)
         if (!u.isInitialLaunch && isBomberKey(u.role)) {
           u._bmbRwyReady = true;
           const wingBmbs = sim.units.filter(a => a.team === u.team && a.alive && a.uid !== u.uid && isBomberKey(a.role));
@@ -3223,7 +3240,7 @@ function stepSim(dt) {
     }
 
     u.scale = 1.0;
-    // v1.91 AI Mid-Map Stealth Drone Rush (1 closest INT/LEAD per non-owning team when open)
+    // v1.92 AI Mid-Map Stealth Drone Rush (1 closest INT/LEAD per non-owning team when open)
     if (sim.midDrone && sim.time >= 4.0 && u.state === 'combat' && !sim.midDrone.busyUid && sim.midDrone.lockTimer <= 0 && sim.midDrone.owner !== u.team && (u.uid === sim.midDrone.rushBlue || u.uid === sim.midDrone.rushRed)) {
       const md = sim.midDrone;
       const dMd = Math.hypot(md.x - u.x, md.y - u.y);
@@ -3307,7 +3324,7 @@ function stepSim(dt) {
             playSfx('jam');
             if (u.team === 'blue') speakSkillCallout('ECM active.');
           } else if ((pendingBmbs.length > 0 || openingHold) && !otherReadyJam) {
-            // v1.91 Keep at least 1 JAM charge ready on standby at match start & whenever a BMB wave is pending
+            // v1.92 Keep at least 1 JAM charge ready on standby at match start & whenever a BMB wave is pending
             u.roleSkillCd = 0.05;
             u._jamStandbyHold = true;
             if (!u._jamStandbyShown) {
@@ -3390,7 +3407,7 @@ function stepSim(dt) {
       }
     }
 
-    // v1.91 LEAD Laser Missile Intercept (2/2 mag, 5.0s reload cd, 50px radius, BVR/WVR missiles only)
+    // v1.92 LEAD Laser Missile Intercept (2/2 mag, 5.0s reload cd, 50px radius, BVR/WVR missiles only)
     if (!gunOnlyMode && isLeadKey(u.role) && (u.state === 'combat' || u.state === 'returning')) {
       if ((u.leadLaserCd || 0) > 0) {
         u.leadLaserCd = Math.max(0, u.leadLaserCd - dt);
@@ -3418,7 +3435,7 @@ function stepSim(dt) {
     }
 
     let target = null, dx = 0, dy = 0, dist = 9999, wvrCounterThreat = false, tailChaseTarget = false, finishChaseTarget = false, escortBmb = null, escortRejoin = false;
-    // v1.91 Direct BMB AB Rush: after runway JAM-ready gate, immediately rush enemy HQ with AB 1.7x, then AB RTB home!
+    // v1.92 Direct BMB AB Rush: after runway JAM-ready gate, immediately rush enemy HQ with AB 1.7x, then AB RTB home!
     let bmbHoldForAegis = false;
     if (isBomberKey(u.role) && u.bombAmmo > 0 && sim[eTeam].baseHp > 0 && (u.state === 'combat' || u.state === 'returning')) {
       target = eBase;
@@ -3463,7 +3480,7 @@ function stepSim(dt) {
       }
       target = pickTargetByPriority(u, enemies);
       let bestD = target ? Math.hypot(target.x - u.x, target.y - u.y) : Infinity;
-      // v1.91 WVR Break-Off & Counter: when locked or shot at by another enemy, break off and counter the attacker first
+      // v1.92 WVR Break-Off & Counter: when locked or shot at by another enemy, break off and counter the attacker first
       if (u._wvrCounterCd > 0) u._wvrCounterCd = Math.max(0, u._wvrCounterCd - dt);
       if (!isAux && !isBomberKey(u.role) && !escortBmb && u.doctrine === 'wvr' && (u.state === 'combat' || u.state === 'returning')) {
         let threat = null, threatD = Infinity;
@@ -3494,7 +3511,7 @@ function stepSim(dt) {
           }
         }
       }
-      // v1.91 Tail-Chase Offense: seek enemy jet showing its back (rear-aspect <= 65 deg within 340px), AF in & shoot from behind
+      // v1.92 Tail-Chase Offense: seek enemy jet showing its back (rear-aspect <= 65 deg within 340px), AF in & shoot from behind
       tailChaseTarget = false;
       if (u._tailChaseCd > 0) u._tailChaseCd = Math.max(0, u._tailChaseCd - dt);
       if (u._hardBreakCd > 0) u._hardBreakCd = Math.max(0, u._hardBreakCd - dt);
@@ -3575,7 +3592,7 @@ function stepSim(dt) {
         dist = Math.hypot(dx, dy) || 1;
         // Match BMB speed when close (applied below after speedMult init)
       } else if (isAux) {
-        // v1.91 JAM & SUP orbit inside own SAM DOME (<=78px) at normal speed; lateral jink strictly inside dome when chased
+        // v1.92 JAM & SUP orbit inside own SAM DOME (<=78px) at normal speed; lateral jink strictly inside dome when chased
         const ownBase = getSamDomeCenter(u.team);
         const orbitR = isSupportKey(u.role) ? 32 : (u.role === 'jammer2' ? 48 : 40);
         if (!u._samOrbitDir) u._samOrbitDir = (u.role === 'jammer2') ? -1 : 1;
@@ -3619,7 +3636,7 @@ function stepSim(dt) {
     if (u.state === 'rtb') {
       u.rtbTimer = (u.rtbTimer || 0) + dt;
       const tk = sim[u.team] && sim[u.team].kc130;
-      const tkFree = !isBomberKey(u.role) && tk && (!tk.busyUid || tk.busyUid === u.uid); // v1.91: BMB always RTB to runway
+      const tkFree = !isBomberKey(u.role) && tk && (!tk.busyUid || tk.busyUid === u.uid); // v1.92: BMB always RTB to runway
       if (tkFree) {
         const distTk = Math.hypot(tk.x - u.x, tk.y - u.y);
         u.afterburner = distTk > 80;
@@ -3676,7 +3693,7 @@ function stepSim(dt) {
         if (u.afterburner) speedMult = u.abMax || 2.0;
       }
       if (isJammerKey(u.role) || isSupportKey(u.role)) {
-        // v1.91: JAM & SUP stay orbiting inside own SAM DOME (handled in isAux block above); normal cruise speed
+        // v1.92: JAM & SUP stay orbiting inside own SAM DOME (handled in isAux block above); normal cruise speed
         u.afterburner = false;
         speedMult = 1.0;
       } else if (target && !target.isBase && (!teamTactics[u.team] || teamTactics[u.team].doctrineOn)) {
@@ -3695,13 +3712,13 @@ function stepSim(dt) {
             speedMult = Math.max(speedMult, u.abMax || 2.0);
           }
         }
-        // v1.91 Rear-Aspect AF Tail-Chase: burn AF to close into rear firing cone
+        // v1.92 Rear-Aspect AF Tail-Chase: burn AF to close into rear firing cone
         if ((tailChaseTarget && dist > 65 && u.fuel > 2.2) || (finishChaseTarget && dist > 60 && u.fuel > 2.0)) {
           u.afterburner = true;
           speedMult = Math.max(speedMult, u.abMax || 2.0);
         }
       }
-      // v1.91 Defensive AF Hard Break: when an enemy fighter is on our tail (<= 210px, rear +-60 deg), break hard with AF!
+      // v1.92 Defensive AF Hard Break: when an enemy fighter is on our tail (<= 210px, rear +-60 deg), break hard with AF!
       u._hardBreakActive = false;
       if (!isJammerKey(u.role) && !isSupportKey(u.role) && !isBomberKey(u.role) && !(escortBmb && escortRejoin) && (u.state === 'combat' || u.state === 'returning')) {
         let rearThreat = null, rearD = 210;
@@ -3765,12 +3782,12 @@ function stepSim(dt) {
     const tRate = u.state === 'rtb' ? Math.max(u.turnRate * 1.8, 6.0) : u.turnRate * (u.afterburner ? 1.35 : 1) * (u._hardBreakActive ? 1.45 : 1);
     u.angle += Math.max(-tRate * dt, Math.min(tRate * dt, diff));
 
-    // v1.91 Apply BMB AB Rush FIRST, then heavy bomb payload penalty (-25%) so loaded BMB actually flies at 1.275x (1.7 * 0.75)
+    // v1.92 Apply BMB AB Rush FIRST, then heavy bomb payload penalty (-25%) so loaded BMB actually flies at 1.275x (1.7 * 0.75)
     if (isBomberKey(u.role) && !bmbHoldForAegis && u.bombAmmo > 0 && sim[eTeam].baseHp > 0 && (u.state === 'combat' || u.state === 'returning') && u.fuel > 0.4) { u.afterburner = true; speedMult = Math.max(speedMult, u.abMax || 1.7); }
     if (isBomberKey(u.role) && u.bombAmmo > 0) speedMult *= 0.75;
     // EMP MSL slow debuff (-50% speed)
     if ((u.empSlowTimer || 0) > 0) speedMult *= 0.50;
-    // v1.91 Bullet injury (<= 2 bulletHp left): smoke trail, 75% speed, ALL jets (incl. BMB) rush RTB REPAIR with AF/AB!
+    // v1.92 Bullet injury (<= 2 bulletHp left): smoke trail, 75% speed, ALL jets (incl. BMB) rush RTB REPAIR with AF/AB!
     if (u.alive && u.bulletHp <= 2 && u.state !== 'rearming') {
       speedMult *= 0.75;
       if (Math.random() < 0.60) {
@@ -3881,7 +3898,7 @@ function stepSim(dt) {
         addText(u.x, u.y - 16, 'EMP STRIKE!', '#7e22ce');
         playSfx('missile');
       }
-      // v1.91 AIR MG (LEAD + INT1-4): short-range kinetic burst (<=100px, max 115px travel, 4 ammo, FR 0.25s, lead-predicted sure-hit only)
+      // v1.92 AIR MG (LEAD + INT1-4): short-range kinetic burst (<=100px, max 115px travel, 4 ammo, FR 0.25s, lead-predicted sure-hit only)
       u.mgCd = Math.max(0, (u.mgCd || 0) - dt);
       if (u.mgAmmo > 0 && u.mgCd <= 0 && target && target.alive) {
         const MG_SPD = 520;
@@ -4287,7 +4304,7 @@ function buildMatchLogTxt(isWin, subText, ranked, isDraw = false, timeUpLine = '
   const rHp = Math.max(0, Math.round(sim.red.baseHp)),  rMax = Math.round(sim.red.baseMaxHp);
   const lines = [
     '========================================',
-    `MATCH LOG | v1.91 | ${ts} | ${Math.round(sim.time)}s`,
+    `MATCH LOG | v1.92 | ${ts} | ${Math.round(sim.time)}s`,
     `MODE: ${bN}V${rN}${gunOnlyMode ? ' GUN ONLY' : ''} (MIRROR: ${isMirror ? 'YES' : 'NO'})`,
     `WINNER: ${isDraw ? 'DRAW' : (isWin ? 'ALPHA' : 'BRAVO')} (${subText})`,
     ...(timeUpLine ? [timeUpLine] : []),
@@ -4856,7 +4873,7 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
       }
       ctx.restore();
     }
-    // v1.91 Toggleable Floating GUN SIGHT reticle ahead of LEAD + INT jets
+    // v1.92 Toggleable Floating GUN SIGHT reticle ahead of LEAD + INT jets
     if (ov.gunsight && (gunOnlyMode || isLeadKey(u.role) || isIntKey(u.role)) && u.mgAmmo > 0 && (u.state === 'combat' || u.state === 'returning')) {
       const sightDist = 92;
       const sx = u.x + Math.cos(u.angle) * sightDist;
@@ -5660,7 +5677,7 @@ try {
 
 renderFormation();
 
-// --- v1.91 AI TACTICS MODAL (DOCTRINE, RTB MODE, DRAG/BUTTON TARGET PRIORITY) ---
+// --- v1.92 AI TACTICS MODAL (DOCTRINE, RTB MODE, DRAG/BUTTON TARGET PRIORITY) ---
 let tacTeam = 'blue';
 let tacSlot = 'interceptor1';
 let tacDragIdx = -1;
@@ -5781,7 +5798,7 @@ if (btnTacResetPreset) btnTacResetPreset.onclick = () => {
 };
 
 
-// --- v1.91 SAVE / LOAD ALL SETTINGS AS .TXT ---
+// --- v1.92 SAVE / LOAD ALL SETTINGS AS .TXT ---
 function buildConfigTxt() {
   const d = new Date();
   const z = n => String(n).padStart(2, '0');
@@ -5789,7 +5806,7 @@ function buildConfigTxt() {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   const lines = [
     '========================================',
-    'DOGFIGHT_RT_CONFIG | v1.91',
+    'DOGFIGHT_RT_CONFIG | v1.92',
     `SAVED_AT: ${ts}`,
     '========================================',
     `THEME=${theme}`,
