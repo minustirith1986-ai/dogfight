@@ -1186,7 +1186,7 @@ function selectBravoCounterArchetype(avoidSame = true) {
   const basePool = (avoidSame && cur && BRAVO_ARCHETYPES.length > 1)
     ? BRAVO_ARCHETYPES.filter(a => a.id !== cur.id)
     : BRAVO_ARCHETYPES;
-  const alphaHasAegis = typeof hasUpg === 'function' && hasUpg('blue', 'aegis');
+  const alphaHasAegis = (typeof getUpgArr === 'function' && getUpgArr('blue').includes('aegis'));
   const strongCounters = new Set(['aegis_fortress', 'emp_lockdown', 'iron_dome_wall', 'eccm_breaker', 'sky_counter']);
   let totalW = 0;
   const weighted = basePool.map(a => {
@@ -1209,8 +1209,8 @@ function adaptBravoTacticsToAlpha() {
   const tac = teamTactics.red;
   if (!tac || !tac.prios) return;
   const alphaHasBmb = !!(typeof alphaFormation !== 'undefined' && (alphaFormation.bomber1 || alphaFormation.bomber2));
-  const alphaHasAegis = typeof hasUpg === 'function' && hasUpg('blue', 'aegis');
-  const bravoHasAegis = typeof hasUpg === 'function' && hasUpg('red', 'aegis');
+  const alphaHasAegis = (typeof getUpgArr === 'function' && getUpgArr('blue').includes('aegis'));
+  const bravoHasAegis = (typeof getUpgArr === 'function' && getUpgArr('red').includes('aegis'));
   if (alphaHasBmb && (!bravoHasAegis || alphaHasAegis)) {
     const antiBmb = normPrio(['bmb', 'jam', 'escort', 'assist', 'int', 'lead', 'sup', 'closest']);
     for (const sl of PRIO_SLOTS) tac.prios[sl.key] = [...antiBmb];
