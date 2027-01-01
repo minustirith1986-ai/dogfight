@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="DOGFIGHT RT" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<title>DOGFIGHT: TACTICAL SQUADRON v1.93</title>
+<title>DOGFIGHT: TACTICAL SQUADRON v2.05</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%2309090b%22%2F%3E%3Cpath%20d%3D%22M28.5%2051%20L27.5%2060%20L31%2052%20Z%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M35.5%2051%20L36.5%2060%20L33%2052%20Z%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M32%206%20L34%2011.5%20L34.6%2017%20L38%2019.5%20L38.4%2024.5%20L54%2038%20L54%2041.8%20L40%2045.5%20L37.8%2043.8%20L47.5%2051.5%20L41.8%2056%20L35.6%2050%20L34.6%2052%20L33.2%2050%20L32.8%2054.5%20L31.2%2054.5%20L30.8%2050%20L29.4%2052%20L28.4%2050%20L22.2%2056%20L16.5%2051.5%20L26.2%2043.8%20L24%2045.5%20L10%2041.8%20L10%2038%20L25.6%2024.5%20L26%2019.5%20L29.4%2017%20L30%2011.5%20Z%22%20fill%3D%22%231e293b%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2010.5%20L33.6%2014%20L32%2019%20L30.4%2014%20Z%22%20fill%3D%22%230ea5e9%22%20stroke%3D%22%23bae6fd%22%20stroke-width%3D%220.8%22%2F%3E%3Cline%20x1%3D%2228.2%22%20y1%3D%2239.5%22%20x2%3D%2226.2%22%20y2%3D%2249.5%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2235.8%22%20y1%3D%2239.5%22%20x2%3D%2237.8%22%20y2%3D%2249.5%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
   :root {
@@ -151,7 +151,7 @@
     font-size: 10px; letter-spacing: 0.02em; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis; line-height: 1;
   }
-  .topbar.collapsed .brand h1 span { font-size: 8.5px !important; padding: 0 4px !important; margin-left: 3px; flex-shrink: 0; }
+  .topbar.collapsed .brand h1 span { display: none; }
   .topbar.collapsed .topbar-handle { flex-shrink: 0; }
   .topbar.collapsed .topbar-handle button { padding: 1px 6px; font-size: 8.5px; line-height: 1.2; }
   #view-arena { padding: 4px 6px 6px; margin-bottom: 6px; }
@@ -200,6 +200,42 @@
   button.primary, button.active-tab { background: var(--accent-bg); color: var(--accent-text); }
 
   /* Formation Picker */
+  .arch-preset-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .arch-preset-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-sub);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .arch-preset-box select {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 3px 5px;
+    background: var(--bg-panel);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  @media (max-width: 420px) {
+    .arch-preset-box {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+    }
+  }
   .form-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border-soft);
@@ -454,7 +490,7 @@
     <div class="brand">
       <svg width="34" height="34" style="flex-shrink:0;display:block;border-radius:7px;" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#09090b"/><path d="M28.5 51 L27.5 60 L31 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M35.5 51 L36.5 60 L33 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M32 6 L34 11.5 L34.6 17 L38 19.5 L38.4 24.5 L54 38 L54 41.8 L40 45.5 L37.8 43.8 L47.5 51.5 L41.8 56 L35.6 50 L34.6 52 L33.2 50 L32.8 54.5 L31.2 54.5 L30.8 50 L29.4 52 L28.4 50 L22.2 56 L16.5 51.5 L26.2 43.8 L24 45.5 L10 41.8 L10 38 L25.6 24.5 L26 19.5 L29.4 17 L30 11.5 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 10.5 L33.6 14 L32 19 L30.4 14 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="0.8"/><line x1="28.2" y1="39.5" x2="26.2" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/><line x1="35.8" y1="39.5" x2="37.8" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/></svg>
       <div>
-        <h1>DOGFIGHT: TACTICAL SQUADRON <span style="font-size:11px;font-weight:800;padding:1px 6px;border:1.5px solid var(--border-strong);background:var(--bg-sub);vertical-align:middle;">v1.93</span></h1>
+        <h1>DOGFIGHT: TACTICAL SQUADRON <span style="font-size:11px;font-weight:800;padding:1px 6px;border:1.5px solid var(--border-strong);background:var(--bg-sub);vertical-align:middle;">v2.05</span></h1>
         <div class="sub">120S SCORE · 18 JETS (1★–3★) · 20★ FREE BUDGET</div>
       </div>
     </div>
@@ -490,6 +526,7 @@
         <button id="btn-deploy" class="primary">DEPLOY ▶</button>
       </div>
     </div>
+    <div id="arch-preset-row" class="arch-preset-row"></div>
     <div class="quota-bar" id="alpha-quota-bar"></div>
     <div class="color-bar" id="team-color-bar"></div>
     <div class="slot-grid" id="alpha-slot-grid"></div>
@@ -535,7 +572,7 @@
     </div>
 
     <div class="spec-row">
-      
+
       <span class="spec-chip">LOADOUT: MSL=STAT · CM=STAT</span>
       <span class="spec-chip">BMB: 2-HIT ARMOR</span>
       <span class="spec-chip">LEAD: 8S +1 ARMOR</span>
@@ -564,7 +601,7 @@
   </main>
 
   <footer class="credit">
-    DOGFIGHT: TACTICAL SQUADRON v1.93 · DEVELOPER: MR. JEERAYOS SINTHUWONGSANON
+    DOGFIGHT: TACTICAL SQUADRON v2.05 · DEVELOPER: MR. JEERAYOS SINTHUWONGSANON
   </footer>
 </div>
 
@@ -575,7 +612,7 @@
       <svg width="56" height="56" style="flex-shrink:0;display:block;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,0.18);" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#09090b"/><path d="M28.5 51 L27.5 60 L31 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M35.5 51 L36.5 60 L33 52 Z" fill="#38bdf8" opacity="0.85"/><path d="M32 6 L34 11.5 L34.6 17 L38 19.5 L38.4 24.5 L54 38 L54 41.8 L40 45.5 L37.8 43.8 L47.5 51.5 L41.8 56 L35.6 50 L34.6 52 L33.2 50 L32.8 54.5 L31.2 54.5 L30.8 50 L29.4 52 L28.4 50 L22.2 56 L16.5 51.5 L26.2 43.8 L24 45.5 L10 41.8 L10 38 L25.6 24.5 L26 19.5 L29.4 17 L30 11.5 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 10.5 L33.6 14 L32 19 L30.4 14 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="0.8"/><line x1="28.2" y1="39.5" x2="26.2" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/><line x1="35.8" y1="39.5" x2="37.8" y2="49.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"/></svg>
     </div>
     <div style="display:flex;justify-content:center;gap:8px;align-items:center;">
-      <span class="quota-pill">REAL-TIME BATTLE · v1.93</span>
+      <span class="quota-pill">REAL-TIME BATTLE · v2.05</span>
     </div>
     <h2 id="welcome-title" style="margin:0;font-family:var(--font-mono);font-size:18px;letter-spacing:0.05em;">DOGFIGHT: TACTICAL SQUADRON</h2>
     <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);line-height:1.6;">
@@ -809,7 +846,7 @@ const UPG_SLOTS = [
 const UPGRADES = {
   kc130:   { id:'kc130',   tier:3, name:'KC-130 TANKER',      short:'Opp. Runway · Safe 2s refill',  desc:'Orbits opposite runway flank; refills 1 jet at a time (2s, untargetable while refueling)' },
   ciws:    { id:'ciws',    tier:3, name:'IRON DOME CIWS',     short:'HQ intercepts GBU (1s CD)',     desc:'HQ turret shoots down 1 enemy bomb every 1.0s' },
-  aegis:   { id:'aegis',   tier:3, name:'AEGIS HQ SAM',       short:'INT 5 / WVR 4 / GUN 4',         desc:'HQ defense (150px): INT 5 (0.2s FR, 2.0s rld) + WVR 4 (1.0s FR, 2.0s rld, 1.0s idle) + CIWS gun 4 (0.25s FR, 2.0s rld, 1.0s idle, sticky lock BMB>CLOSEST)' },
+  aegis:   { id:'aegis',   tier:3, name:'AEGIS HQ SAM',       short:'INT 5 / WVR 5 / GUN 5',         desc:'HQ defense (150px): INT 5 (0.2s FR, 2.0s rld) + WVR 5 (1.0s FR, 2.0s rld, 1.0s idle) + CIWS gun 5 (0.2s FR, 2.0s rld, 1.0s idle, sticky lock BMB>CLOSEST)' },
   awacs:   { id:'awacs',   tier:3, name:'AWACS E-3',          short:'BVR +90px · +15° · +60 spd · ×2 25%', desc:'Deploys orbiting E-3 Sentry; squad gains +90px BVR range, +15° cone, +60 px/s BVR MSL speed & +25% BVR Twin Salvo' },
   gbu28:   { id:'gbu28',   tier:3, name:'GBU-28 BUSTER',      short:'Bomb DMG 50 → 60 + FX',         desc:'Bombs deal 60 dmg (+20%) to enemy HQ with heavy bunker-buster launch & impact FX' },
   ecmp:    { id:'ecmp',    tier:3, name:'PHASED-ARRAY ECM',   short:'ECM 2.0s · CD 8s → 6s',         desc:'JAM skill lasts 2.0s, cooldown cut from 8.0s to 6.0s' },
@@ -817,7 +854,7 @@ const UPGRADES = {
   irst:    { id:'irst',    tier:3, name:'IRST POD',           short:'WVR +55px · Cone +15° · CD -15%', desc:'Allied WVR range 185→240px, cone +15°, CD -15% with red targeting laser FX' },
   pylons:  { id:'pylons',  tier:2, name:'HIGH-CAP PYLONS',    short:'WVR/BVR +1 · BMB +1',           desc:'+1 WVR & BVR missile (+1 bomb for BMB/LEAD)' },
   empstrike:{ id:'empstrike',tier:2, name:'EMP STRIKE',       short:'1 EMP MSL (1st · Armed)',       desc:'Every armed jet (LEAD/INT) carries 1 unblockable EMP MSL fired first (reloads on RTB)' },
-  tvc:     { id:'tvc',     tier:2, name:'THRUST VECTORING',   short:'Turn +0.35 · WVR Miss +10%',    desc:'All allied jets turn faster (+0.35) and gain +10% miss chance vs incoming WVR' },
+  tvc:     { id:'tvc',     tier:2, name:'THRUST VECTORING',   short:'Turn +0.35 · WVR +10% · TV 78%', desc:'All allied jets turn faster (+0.35), gain +10% WVR miss chance, and keep 78% low-speed turn authority floor (TV)' },
   ram:     { id:'ram',     tier:2, name:'RAM STEALTH',        short:'BVR Miss +15%',                 desc:'Incoming enemy BVR gains +15% miss chance' },
   cmregen: { id:'cmregen', tier:2, name:'ADV. CM DISPENSER',  short:'+1 F or C every 8.0s',          desc:'Airborne jets recharge 1 Flare or Chaff (alt) every 8.0s' },
   crew:    { id:'crew',    tier:2, name:'RAPID GROUND CREW',  short:'Rearm 2.0s → 1.0s',             desc:'Runway rearming time cut from 2.0s to 1.0s' },
@@ -840,6 +877,19 @@ function getSamDomeCenter(team) {
   const rR = getRunway(team, sim.w, sim.h, 1);
   return { x: (rL.mid.x + rR.mid.x) / 2, y: (rL.mid.y + rR.mid.y) / 2 };
 }
+const SU_FAMILY_IDS = new Set(['A09', 'A23', 'A32', 'SU75']);
+function isSuFamily(u) { return !!(u && SU_FAMILY_IDS.has(u.jetId)); }
+function isUnmannedJet(u) { return !!(u && u.jetId === 'UCAV'); }
+const INNATE_TV_IDS = new Set(['A31', 'A09', 'A23', 'A32', 'SU75']); // F-22, Su-35, Su-37, Su-57, Su-75
+function hasThrustVectoring(u) { return !!(u && (INNATE_TV_IDS.has(u.jetId) || hasUpg(u.team, 'tvc'))); }
+function dropEnemyLocksOn(unit) {
+  if (!unit) return;
+  for (const o of sim.units) {
+    if (o.team !== unit.team && o.currentTarget === unit) o.currentTarget = null;
+  }
+  const eTeam = unit.team === 'blue' ? 'red' : 'blue';
+  if (sim[eTeam] && sim[eTeam].aegisGunTargetId === unit.id) sim[eTeam].aegisGunTargetId = null;
+}
 function isProtectedInOwnSam(u) {
   if (gunOnlyMode || !u || !u.alive) return false;
   if (!isJammerKey(u.role) && !isSupportKey(u.role)) return false;
@@ -847,6 +897,80 @@ function isProtectedInOwnSam(u) {
   if (!st || st.baseHp <= 0) return false;
   const b = getSamDomeCenter(u.team);
   return Math.hypot(b.x - u.x, b.y - u.y) <= 78;
+}
+const SUP_DISPATCH_RNG = 300;
+const JAM_RNG = 300;
+
+function applyJamBuffInRange(u, squad, jamRng = JAM_RNG) {
+  let count = 0;
+  for (const a of squad) {
+    if (!a || !a.alive) continue;
+    if (Math.hypot(a.x - u.x, a.y - u.y) <= jamRng) {
+      a.jamBuffTimer = 2.0;
+      a.jamOwner = u;
+      count++;
+    }
+  }
+  return count;
+}
+
+function computeOptimalJamPoint(u, eligible, jamRng = JAM_RNG) {
+  const home = getSamDomeCenter(u.team);
+  const countAt = (px, py) => {
+    let c = 0;
+    for (const a of eligible) {
+      if (Math.hypot(a.x - px, a.y - py) <= jamRng) c++;
+    }
+    return c;
+  };
+  const nowCount = countAt(u.x, u.y);
+  if (eligible.length === 0) return { x: u.x, y: u.y, count: nowCount, needMove: false };
+  // Build candidate cast points: centroid, each ally, midpoint from u to each ally
+  let cx = 0, cy = 0;
+  for (const a of eligible) { cx += a.x; cy += a.y; }
+  cx /= eligible.length; cy /= eligible.length;
+  const candidates = [{ x: cx, y: cy }];
+  for (const a of eligible) {
+    candidates.push({ x: a.x, y: a.y });
+    candidates.push({ x: (u.x + a.x) * 0.5, y: (u.y + a.y) * 0.5 });
+  }
+  let bestCount = nowCount;
+  let bestPt = { x: u.x, y: u.y };
+  let bestHomeDist = Math.hypot(u.x - home.x, u.y - home.y);
+  for (const c of candidates) {
+    const cnt = countAt(c.x, c.y);
+    if (cnt > bestCount) {
+      bestCount = cnt;
+      bestPt = { x: c.x, y: c.y };
+      bestHomeDist = Math.hypot(c.x - home.x, c.y - home.y);
+    } else if (cnt === bestCount && cnt > nowCount) {
+      const dH = Math.hypot(c.x - home.x, c.y - home.y);
+      if (dH < bestHomeDist) {
+        bestPt = { x: c.x, y: c.y };
+        bestHomeDist = dH;
+      }
+    }
+  }
+  if (bestCount <= nowCount) {
+    return { x: u.x, y: u.y, count: nowCount, needMove: false };
+  }
+  // Pull bestPt back toward home SAM DOME as close as possible while preserving bestCount
+  let lo = 0, hi = 1;
+  let safePt = { x: bestPt.x, y: bestPt.y };
+  for (let i = 0; i < 6; i++) {
+    const mid = (lo + hi) * 0.5;
+    const mx = home.x + (bestPt.x - home.x) * mid;
+    const my = home.y + (bestPt.y - home.y) * mid;
+    if (countAt(mx, my) >= bestCount) {
+      safePt = { x: mx, y: my };
+      hi = mid;
+    } else {
+      lo = mid;
+    }
+  }
+  safePt.x = Math.max(24, Math.min(ARENA_W - 24, safePt.x));
+  safePt.y = Math.max(24, Math.min(ARENA_H - 24, safePt.y));
+  return { x: safePt.x, y: safePt.y, count: bestCount, needMove: true };
 }
 function getUpgLabelList(team) {
   const arr = getUpgArr(team).filter(Boolean).map(id => UPGRADES[id] ? UPGRADES[id].name : id);
@@ -915,7 +1039,7 @@ function applyArchetypePrios(team, archId) {
   }
   tac.prios.lead = normPrio(prof.lead);
   ['interceptor1','interceptor2','interceptor3','interceptor4'].forEach(k => { tac.prios[k] = normPrio(prof.int); });
-  // JAM, SUP, BMB do not use target priority slots in v1.93
+  // JAM, SUP, BMB do not use target priority slots in v2.05
 }
 function getUnitPrioList(u) {
   const tac = teamTactics[u.team];
@@ -1059,13 +1183,9 @@ function renderUpgradeBar(team) {
   const col = team === 'blue' ? 'var(--blue-team)' : 'var(--red-team)';
   const lbl = team === 'blue' ? 'ALPHA' : 'BRAVO';
   const isBlind = (team === 'red' && bravoBlindMode);
-  const curArch = team === 'blue' ? alphaArchetype : bravoArchetype;
-  const blindOpt = team === 'red' ? `<option value="__blind__"${isBlind ? ' selected' : ''}>🎭 BLIND RANDOM</option>` : '';
-  const opts = `<option value=""${(!curArch && !isBlind) ? ' selected' : ''}>CUSTOM</option>` + blindOpt +
-    [...BRAVO_ARCHETYPES].sort((a,b) => a.name.localeCompare(b.name)).map(a => `<option value="${a.id}"${(!isBlind && curArch && curArch.id === a.id) ? ' selected' : ''}>${a.icon} ${a.name}</option>`).join('');
   const blindBtn = team === 'red' ? `<button type="button" class="upg-blind-btn" style="padding:1px 6px;font-size:8.5px;${isBlind ? 'background:var(--red-team);color:#fff;border-color:var(--red-team);' : ''}">${isBlind ? 'BLIND: ON' : 'BLIND: OFF'}</button>` : '';
   const countTxt = isBlind ? '?/6' : `${arr.filter(Boolean).length}/6`;
-  wrap.innerHTML = `<div class="upgrade-head"><span style="color:${col};display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${lbl} <select class="arch-select" data-team="${team}" title="Select Squad Preset" style="font-family:var(--font-mono);font-size:8.5px;font-weight:800;padding:1px 4px;border:1px solid ${col};background:var(--bg-panel);color:${col};border-radius:3px;cursor:pointer;">${opts}</select></span><span style="display:flex;align-items:center;gap:4px;"><span style="color:var(--text-muted);">${countTxt}</span>${blindBtn}<button type="button" class="upg-rand-btn" data-team="${team}" style="padding:1px 6px;font-size:8.5px;">RAND</button><button type="button" class="upg-clr-btn" data-team="${team}" style="padding:1px 6px;font-size:8.5px;">CLEAR</button></span></div>
+  wrap.innerHTML = `<div class="upgrade-head"><span style="color:${col};display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${lbl} UPGRADES</span><span style="display:flex;align-items:center;gap:4px;"><span style="color:var(--text-muted);">${countTxt}</span>${blindBtn}<button type="button" class="upg-rand-btn" data-team="${team}" style="padding:1px 6px;font-size:8.5px;">RAND</button><button type="button" class="upg-clr-btn" data-team="${team}" style="padding:1px 6px;font-size:8.5px;">CLEAR</button></span></div>
     <div class="upgrade-grid">${UPG_SLOTS.map((sl, idx) => {
       if (isBlind) {
         return `<button type="button" class="upg-slot tier-${sl.tier}" disabled style="opacity:0.7;cursor:not-allowed;">
@@ -1082,21 +1202,7 @@ function renderUpgradeBar(team) {
         <div class="u-desc">${u ? u.short : 'Tap to equip'}</div>
       </button>`;
     }).join('')}</div>`;
-  wrap.querySelectorAll('.arch-select').forEach(sel => {
-    sel.onchange = () => {
-      if (sel.dataset.team === 'red' && sel.value === '__blind__') {
-        bravoBlindMode = true;
-      } else {
-        if (sel.dataset.team === 'red') bravoBlindMode = false;
-        const pick = BRAVO_ARCHETYPES.find(a => a.id === sel.value);
-        if (pick) applyTeamArchetype(sel.dataset.team, pick);
-        else if (sel.dataset.team === 'blue') alphaArchetype = null;
-        else bravoArchetype = null;
-      }
-      playSfx('click');
-      renderFormation();
-    };
-  });
+
   wrap.querySelectorAll('.upg-blind-btn').forEach(btn => {
     btn.onclick = () => {
       bravoBlindMode = !bravoBlindMode;
@@ -1573,6 +1679,37 @@ renderFormation();
   document.getElementById('modal-jet-picker').classList.remove('hidden');
 }
 
+function renderArchPresetRow() {
+  const row = document.getElementById('arch-preset-row');
+  if (!row) return;
+  const makeBox = (team) => {
+    const col = team === 'blue' ? 'var(--blue-team)' : 'var(--red-team)';
+    const lbl = team === 'blue' ? 'ALPHA' : 'BRAVO';
+    const isBlind = (team === 'red' && bravoBlindMode);
+    const curArch = team === 'blue' ? alphaArchetype : bravoArchetype;
+    const blindOpt = team === 'red' ? `<option value="__blind__"${isBlind ? ' selected' : ''}>🎭 BLIND RANDOM</option>` : '';
+    const opts = `<option value=""${(!curArch && !isBlind) ? ' selected' : ''}>CUSTOM</option>` + blindOpt +
+      [...BRAVO_ARCHETYPES].sort((a,b) => a.name.localeCompare(b.name)).map(a => `<option value="${a.id}"${(!isBlind && curArch && curArch.id === a.id) ? ' selected' : ''}>${a.icon} ${a.name}</option>`).join('');
+    return `<div class="arch-preset-box" style="border-color:${col};color:${col};"><span>${lbl}</span><select class="arch-select" data-team="${team}" title="Select ${lbl} Preset Archetype" style="border:1px solid ${col};color:${col};">${opts}</select></div>`;
+  };
+  row.innerHTML = makeBox('blue') + makeBox('red');
+  row.querySelectorAll('.arch-select').forEach(sel => {
+    sel.onchange = () => {
+      if (sel.dataset.team === 'red' && sel.value === '__blind__') {
+        bravoBlindMode = true;
+      } else {
+        if (sel.dataset.team === 'red') bravoBlindMode = false;
+        const pick = BRAVO_ARCHETYPES.find(a => a.id === sel.value);
+        if (pick) applyTeamArchetype(sel.dataset.team, pick);
+        else if (sel.dataset.team === 'blue') alphaArchetype = null;
+        else bravoArchetype = null;
+      }
+      playSfx('click');
+      renderFormation();
+    };
+  });
+}
+
 function renderFormation() {
   const fs = getFormationStats(alphaFormation);
   const qb = document.getElementById('alpha-quota-bar');
@@ -1643,6 +1780,7 @@ function renderFormation() {
   });
 
   const bf = getFormationStats(bravoFormation);
+  renderArchPresetRow();
   renderUpgradeBar('blue');
   renderUpgradeBar('red');
   const bp = document.getElementById('bravo-preview');
@@ -1852,7 +1990,18 @@ function createRoleJet(roleKey, cardId, team, idx, w, h) {
     dmgMult: role.dmgMult,
     star: spec.star,
     doctrine: spec.doctrine || 'bvr',
+    jetId: spec.id,
     passive: spec.passive || null,
+    energy: 1.0,
+    gLoad: 0,
+    cobraTimer: 0,
+    cobraCd: 0,
+    gUnloadTimer: 0,
+    circleTimer: 0,
+    extendTimer: 0,
+    extendAng: 0,
+    dogfightTxtCd: 0,
+    resupplyFxTimer: 0,
     bvrLaserCd: 0,
     wvrInterCd: 0,
     auraInterCd: 0,
@@ -1874,7 +2023,7 @@ function createRoleJet(roleKey, cardId, team, idx, w, h) {
     bombCd: 0,
     maxGunAmmo: gunOnlyMode ? 0 : maxGun, gunAmmo: gunOnlyMode ? 0 : maxGun,
     maxMslAmmo: gunOnlyMode ? 0 : maxMsl, mslAmmo: gunOnlyMode ? 0 : maxMsl,
-    maxMgAmmo: (gunOnlyMode || isLeadKey(role.key) || isIntKey(role.key)) ? 4 : 0, mgAmmo: (gunOnlyMode || isLeadKey(role.key) || isIntKey(role.key)) ? 4 : 0, mgCd: 0,
+    maxMgAmmo: (gunOnlyMode || isLeadKey(role.key) || isIntKey(role.key)) ? 5 : 0, mgAmmo: (gunOnlyMode || isLeadKey(role.key) || isIntKey(role.key)) ? 5 : 0, mgCd: 0,
     maxBulletHp: (role.key === 'lead' || isBomberKey(role.key)) ? 5 : 4,
     bulletHp: (role.key === 'lead' || isBomberKey(role.key)) ? 5 : 4,
     leadLaserMag: role.key === 'lead' ? 2 : 0,
@@ -1970,8 +2119,8 @@ function startBattle() {
     texts: [],
     shake: 0,
     alphaKills: 0, hqCritWarned: false, alphaMultiKill: 0, lastAlphaKillTime: -999, weaponsFreeSpoken: false, warn30: false, warn10: false,
-    blue: { baseMaxHp: hasUpg('blue', 'reinhq') ? 2200 : 2000, baseHp: hasUpg('blue', 'reinhq') ? 2200 : 2000, samCd: 0, hqSamCd: 0, hqSamAtkCd: 0, aegisIntMag: 5, aegisIntCd: 0, aegisIntRld: 0, aegisIntIdle: 0, aegisBvrMag: 0, aegisBvrCd: 0, aegisBvrRld: 0, aegisBvrIdle: 0, aegisWvrMag: 4, aegisWvrCd: 0, aegisWvrRld: 0, aegisWvrIdle: 0, aegisGunMag: 4, aegisGunCd: 0, aegisGunRld: 0, aegisGunIdle: 0, aegisGunTargetId: null, ciwsCd: 0, cmRegenCd: 8.0, cmRegenAlt: false, ecmSuiteChg: 2, ecmSuiteRld: 0, dircmChg: 2, dircmRld: 0, kc130: hasUpg('blue', 'kc130') ? { team:'blue', x: w * 0.78, y: h * 0.82, angle: 0, busyUid: null } : null, awacs: hasUpg('blue', 'awacs') ? { team:'blue', x: w * 0.78, y: h * 0.82, angle: 0 } : null, ts: { shotsWvr:0, shotsBvr:0, shotsBomb:0, shotsMg:0, hitsMg:0, killsMg:0, hits:0, bombHits:0, interceptsSam:0, interceptsAir:0, interceptsEcm:0, lpdIntercepts:0, evades:0, cmUsed:0, armorBlocks:0, armorBuffs:0, ecmCasts:0, dronesSent:0, aegisKills:0, aegisHitsBvr:0, aegisHitsWvr:0, aegisShotsBvr:0, aegisShotsWvr:0, aegisGunShots:0, aegisGunHits:0, ctrlPts:0 } },
-    red:  { baseMaxHp: hasUpg('red', 'reinhq') ? 2200 : 2000,  baseHp: hasUpg('red', 'reinhq') ? 2200 : 2000,  samCd: 0, hqSamCd: 0, hqSamAtkCd: 0, aegisIntMag: 5, aegisIntCd: 0, aegisIntRld: 0, aegisIntIdle: 0, aegisBvrMag: 0, aegisBvrCd: 0, aegisBvrRld: 0, aegisBvrIdle: 0, aegisWvrMag: 4, aegisWvrCd: 0, aegisWvrRld: 0, aegisWvrIdle: 0, aegisGunMag: 4, aegisGunCd: 0, aegisGunRld: 0, aegisGunIdle: 0, aegisGunTargetId: null, ciwsCd: 0, cmRegenCd: 8.0, cmRegenAlt: false, ecmSuiteChg: 2, ecmSuiteRld: 0, dircmChg: 2, dircmRld: 0, kc130: hasUpg('red', 'kc130') ? { team:'red', x: w * 0.22, y: h * 0.18, angle: Math.PI, busyUid: null } : null, awacs: hasUpg('red', 'awacs') ? { team:'red', x: w * 0.22, y: h * 0.18, angle: Math.PI } : null, ts: { shotsWvr:0, shotsBvr:0, shotsBomb:0, shotsMg:0, hitsMg:0, killsMg:0, hits:0, bombHits:0, interceptsSam:0, interceptsAir:0, interceptsEcm:0, lpdIntercepts:0, evades:0, cmUsed:0, armorBlocks:0, armorBuffs:0, ecmCasts:0, dronesSent:0, aegisKills:0, aegisHitsBvr:0, aegisHitsWvr:0, aegisShotsBvr:0, aegisShotsWvr:0, aegisGunShots:0, aegisGunHits:0, ctrlPts:0 } }
+    blue: { baseMaxHp: hasUpg('blue', 'reinhq') ? 2200 : 2000, baseHp: hasUpg('blue', 'reinhq') ? 2200 : 2000, samCd: 0, hqSamCd: 0, hqSamAtkCd: 0, aegisIntMag: 5, aegisIntCd: 0, aegisIntRld: 0, aegisIntIdle: 0, aegisBvrMag: 0, aegisBvrCd: 0, aegisBvrRld: 0, aegisBvrIdle: 0, aegisWvrMag: 5, aegisWvrCd: 0, aegisWvrRld: 0, aegisWvrIdle: 0, aegisGunMag: 5, aegisGunCd: 0, aegisGunRld: 0, aegisGunIdle: 0, aegisGunTargetId: null, ciwsCd: 0, cmRegenCd: 8.0, cmRegenAlt: false, ecmSuiteChg: 2, ecmSuiteRld: 0, dircmChg: 2, dircmRld: 0, kc130: hasUpg('blue', 'kc130') ? { team:'blue', x: w * 0.78, y: h * 0.82, angle: 0, busyUid: null } : null, awacs: hasUpg('blue', 'awacs') ? { team:'blue', x: w * 0.78, y: h * 0.82, angle: 0 } : null, ts: { shotsWvr:0, shotsBvr:0, shotsBomb:0, shotsMg:0, hitsMg:0, killsMg:0, hits:0, bombHits:0, interceptsSam:0, interceptsAir:0, interceptsEcm:0, lpdIntercepts:0, evades:0, cmUsed:0, armorBlocks:0, armorBuffs:0, ecmCasts:0, dronesSent:0, aegisKills:0, aegisHitsBvr:0, aegisHitsWvr:0, aegisShotsBvr:0, aegisShotsWvr:0, aegisGunShots:0, aegisGunHits:0, ctrlPts:0 } },
+    red:  { baseMaxHp: hasUpg('red', 'reinhq') ? 2200 : 2000,  baseHp: hasUpg('red', 'reinhq') ? 2200 : 2000,  samCd: 0, hqSamCd: 0, hqSamAtkCd: 0, aegisIntMag: 5, aegisIntCd: 0, aegisIntRld: 0, aegisIntIdle: 0, aegisBvrMag: 0, aegisBvrCd: 0, aegisBvrRld: 0, aegisBvrIdle: 0, aegisWvrMag: 5, aegisWvrCd: 0, aegisWvrRld: 0, aegisWvrIdle: 0, aegisGunMag: 5, aegisGunCd: 0, aegisGunRld: 0, aegisGunIdle: 0, aegisGunTargetId: null, ciwsCd: 0, cmRegenCd: 8.0, cmRegenAlt: false, ecmSuiteChg: 2, ecmSuiteRld: 0, dircmChg: 2, dircmRld: 0, kc130: hasUpg('red', 'kc130') ? { team:'red', x: w * 0.22, y: h * 0.18, angle: Math.PI, busyUid: null } : null, awacs: hasUpg('red', 'awacs') ? { team:'red', x: w * 0.22, y: h * 0.18, angle: Math.PI } : null, ts: { shotsWvr:0, shotsBvr:0, shotsBomb:0, shotsMg:0, hitsMg:0, killsMg:0, hits:0, bombHits:0, interceptsSam:0, interceptsAir:0, interceptsEcm:0, lpdIntercepts:0, evades:0, cmUsed:0, armorBlocks:0, armorBuffs:0, ecmCasts:0, dronesSent:0, aegisKills:0, aegisHitsBvr:0, aegisHitsWvr:0, aegisShotsBvr:0, aegisShotsWvr:0, aegisGunShots:0, aegisGunHits:0, ctrlPts:0 } }
   };
 
   logEvent(`DEPLOYED — ${bIdx}V${rIdx} FORMATION · DUAL RUNWAY SCRAMBLE!`);
@@ -2042,7 +2191,7 @@ function fireProjectile(src, dst, mode, isReFire) {
     life: mode === 'wvr' ? 0.95 : 2.9
   });
   if (Math.random() < 0.55) playSfx('msl');
-  // v1.93 DOUBLE-TAP ×2: Launch-time twin homing missile salvo (free extra missile, drains CM/armor/intercepts faster)
+  // v2.05 DOUBLE-TAP ×2: Launch-time twin homing missile salvo (free extra missile, drains CM/armor/intercepts faster)
   if (!isReFire && (mode === 'wvr' || mode === 'bvr') && src && dst && dst.alive) {
     const dtUpg = hasUpg(src.team, 'doubletap') ? 0.15 : 0;
     const hasF14 = sim.units.some(a => a.team === src.team && a.alive && a.passive === 'wvr_dt10');
@@ -2072,15 +2221,16 @@ function fireProjectile(src, dst, mode, isReFire) {
         speed,
         life: mode === 'wvr' ? 0.95 : 2.9
       });
+      // v2.05 Distinct Electric Cyan + White DOUBLE-TAP ×2 FX (separated from orange GBU-28)
       if (sim.critRings) {
-        sim.critRings.push({ x: src.x, y: src.y, r: 5, maxR: 34, life: 0.30, maxLife: 0.30, color: '#f97316', star: true });
-        sim.critRings.push({ x: src.x, y: src.y, r: 3, maxR: 22, life: 0.22, maxLife: 0.22, color: '#fef08a', star: false });
+        sim.critRings.push({ x: src.x, y: src.y, r: 5, maxR: 34, life: 0.30, maxLife: 0.30, color: '#22d3ee', star: true });
+        sim.critRings.push({ x: src.x, y: src.y, r: 3, maxR: 22, life: 0.22, maxLife: 0.22, color: '#e0f2fe', star: false });
       }
-      spawnExplosion(src.x + Math.cos(angle) * 12, src.y + Math.sin(angle) * 12, '#fef08a', 9);
-      spawnExplosion(src.x + Math.cos(angle) * 12 + perpX, src.y + Math.sin(angle) * 12 + perpY, '#f97316', 7);
+      spawnExplosion(src.x + Math.cos(angle) * 12, src.y + Math.sin(angle) * 12, '#e0f2fe', 9);
+      spawnExplosion(src.x + Math.cos(angle) * 12 + perpX, src.y + Math.sin(angle) * 12 + perpY, '#38bdf8', 7);
       sim.shake = Math.max(sim.shake, 5);
       playSfx('crit');
-      addText(src.x, src.y - 18, 'DOUBLE-TAP ×2!', '#f97316');
+      addText(src.x, src.y - 18, 'DOUBLE-TAP ×2!', '#06b6d4');
     }
   }
   // 3★ KF-21 Boramae: Stealth Flying-Wing Drone fires 1 free follow-up missile every 5.0s
@@ -2253,7 +2403,7 @@ function applyDamage(target, rawDmg, mode, src, pierceCm, pierceEcm, isReFire) {
     _checkCounterFire(target, src, mode);
     return;
   }
-  // v1.93 2★ ECM SUITE (team-wide BVR passive MISS, 2/2, 6.0s reload)
+  // v2.05 2★ ECM SUITE (team-wide BVR passive MISS, 2/2, 6.0s reload)
   if (mode === 'bvr' && hasUpg(target.team, 'ecmsuite') && sim[target.team] && (sim[target.team].ecmSuiteChg || 0) > 0) {
     const tSt = sim[target.team];
     tSt.ecmSuiteChg--;
@@ -2268,7 +2418,7 @@ function applyDamage(target, rawDmg, mode, src, pierceCm, pierceEcm, isReFire) {
     _checkCounterFire(target, src, mode);
     return;
   }
-  // v1.93 2★ DIRCM POD (team-wide WVR passive MISS, 2/2, 6.0s reload, laser zap)
+  // v2.05 2★ DIRCM POD (team-wide WVR passive MISS, 2/2, 6.0s reload, laser zap)
   if (mode === 'wvr' && hasUpg(target.team, 'dircmpod') && sim[target.team] && (sim[target.team].dircmChg || 0) > 0) {
     const tSt = sim[target.team];
     tSt.dircmChg--;
@@ -2400,6 +2550,7 @@ function applyDamage(target, rawDmg, mode, src, pierceCm, pierceEcm, isReFire) {
   if (target.hp > 0) _checkCounterFire(target, src, mode);
   if (target.hp <= 0) {
     target.hp = 0; target.alive = false;
+    if (!gunOnlyMode && isIntKey(target.role)) { target.respawnTimer = 10.0; target.mgFlashTimer = 0; addText(target.x, target.y - 26, 'RESPAWN 10S', '#f59e0b'); }
     if (src && src.stats) src.stats.kills++;
     else if (src && src.isAegis && sim[src.team] && sim[src.team].ts) sim[src.team].ts.aegisKills = (sim[src.team].ts.aegisKills || 0) + 1;
     spawnExplosion(target.x, target.y, target.team === 'blue' ? '#0284c7' : '#dc2626', 22);
@@ -2502,7 +2653,7 @@ function stepSim(dt) {
     if (!st || st.baseHp <= 0) return;
     const hq = getBasePos(tm, sim.w, sim.h);
     const col = getTeamHex(tm);
-    // 3★ AEGIS HQ SAM (150px: INT 5 + WVR 4 (1.0s FR, 2.0s rld) + CIWS gun 4 (0.25s FR, 2.0s rld, sticky lock BMB>CLOSEST) + Half-Field BMB Alert Reload)
+    // 3★ AEGIS HQ SAM (150px: INT 5 + WVR 5 (1.0s FR, 2.0s rld) + CIWS gun 5 (0.20s FR, 2.0s rld, sticky lock BMB>CLOSEST) + Half-Field BMB Alert Reload)
     if (!gunOnlyMode && hasUpg(tm, 'aegis')) {
       const AEGIS_RNG = 150;
       const AEGIS_GUN_RNG = 150;
@@ -2513,9 +2664,9 @@ function stepSim(dt) {
         }
         if (st[prefix + 'Cd'] > 0) st[prefix + 'Cd'] = Math.max(0, st[prefix + 'Cd'] - dt);
       };
-      tickMag('aegisInt', 5); tickMag('aegisWvr', 4); tickMag('aegisGun', 4);
-      // v1.93 Half-Field BMB Alert: detect enemy BMB crossing midfield into allied half; hold non-BMB fire and reload partial mags until BMB enters 150px dome or retreats/dies
-      const enemyBmbAirborne = sim.units.filter(e => e && e.alive && e.team !== tm && isBomberKey(e.role) && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel');
+      tickMag('aegisInt', 5); tickMag('aegisWvr', 5); tickMag('aegisGun', 5);
+      // v2.05 Half-Field BMB Alert: detect enemy BMB crossing midfield into allied half; hold non-BMB fire and reload partial mags until BMB enters 150px dome or retreats/dies
+      const enemyBmbAirborne = sim.units.filter(e => e && e.alive && e.team !== tm && isBomberKey(e.role) && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel' && e.state !== 'mid_capture');
       const enemyBmbHalf = enemyBmbAirborne.some(e => tm === 'blue' ? (e.y >= sim.h * 0.5) : (e.y <= sim.h * 0.5));
       const enemyBmbInDome = enemyBmbAirborne.some(e => Math.hypot(e.x - hq.x, e.y - hq.y) <= AEGIS_RNG);
       const aegisHoldReload = enemyBmbHalf && !enemyBmbInDome;
@@ -2525,8 +2676,8 @@ function stepSim(dt) {
           addText(hq.x, hq.y - 46, 'AEGIS BMB ALERT!', col);
         }
         if (st.aegisIntMag < 5 && st.aegisIntRld <= 0) { st.aegisIntRld = 2.0; st.aegisIntIdle = 0; addText(hq.x, hq.y - 26, 'AEGIS INT RELOAD', col); }
-        if (st.aegisWvrMag < 4 && st.aegisWvrRld <= 0) { st.aegisWvrRld = 2.0; st.aegisWvrIdle = 0; addText(hq.x, hq.y - 38, 'AEGIS WVR RELOAD', col); }
-        if (st.aegisGunMag < 4 && st.aegisGunRld <= 0) { st.aegisGunRld = 2.0; st.aegisGunIdle = 0; addText(hq.x, hq.y - 34, 'AEGIS GUN RELOAD', col); }
+        if (st.aegisWvrMag < 5 && st.aegisWvrRld <= 0) { st.aegisWvrRld = 2.0; st.aegisWvrIdle = 0; addText(hq.x, hq.y - 38, 'AEGIS WVR RELOAD', col); }
+        if (st.aegisGunMag < 5 && st.aegisGunRld <= 0) { st.aegisGunRld = 2.0; st.aegisGunIdle = 0; addText(hq.x, hq.y - 34, 'AEGIS GUN RELOAD', col); }
       } else if (!enemyBmbHalf) {
         st._aegisBmbAlertShown = false;
       }
@@ -2556,7 +2707,7 @@ function stepSim(dt) {
         }
       }
       let bestTarget = null, bestD = AEGIS_GUN_RNG;
-      const isAegisGunValid = (e) => e && e.alive && e.team !== tm && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel' && Math.hypot(e.x - hq.x, e.y - hq.y) <= AEGIS_GUN_RNG;
+      const isAegisGunValid = (e) => e && e.alive && e.team !== tm && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel' && e.state !== 'mid_capture' && Math.hypot(e.x - hq.x, e.y - hq.y) <= AEGIS_GUN_RNG;
       if (st.aegisGunTargetId) {
         const locked = sim.units.find(e => e.team !== tm && e.id === st.aegisGunTargetId);
         if (isAegisGunValid(locked)) {
@@ -2580,7 +2731,7 @@ function stepSim(dt) {
       }
       if (aegisHoldReload) bestTarget = null;
       const hqSrc = bestTarget ? { id: `${tm === 'blue' ? 'A' : 'B'}.AEGIS`, team: tm, role: 'interceptor', isAegis: true, x: hq.x, y: hq.y, gunLv: 3, mslLv: 3, dmgMult: 1.0, passive: null, stats: null } : null;
-      // WVR 4/4 (FR 1.0s, Reload 2.0s, 1.0s idle)
+      // WVR 5/5 (FR 1.0s, Reload 2.0s, 1.0s idle)
       if (!aegisHoldReload && st.aegisWvrRld <= 0) {
         if (bestTarget) {
           st.aegisWvrIdle = 0;
@@ -2591,12 +2742,12 @@ function stepSim(dt) {
             addText(hq.x, hq.y - 22, 'AEGIS WVR!', col);
             if (st.aegisWvrMag <= 0) { st.aegisWvrRld = 2.0; addText(hq.x, hq.y - 38, 'AEGIS WVR RELOAD', col); }
           }
-        } else if (st.aegisWvrMag < 4) {
+        } else if (st.aegisWvrMag < 5) {
           st.aegisWvrIdle += dt;
           if (st.aegisWvrIdle >= 1.0) { st.aegisWvrRld = 2.0; st.aegisWvrIdle = 0; addText(hq.x, hq.y - 38, 'AEGIS WVR RELOAD', col); }
         }
       }
-      // CIWS Gun 4/4 (FR 0.25s, Reload 2.0s, 1.0s idle)
+      // CIWS Gun 5/5 (FR 0.20s, Reload 2.0s, 1.0s idle)
       if (!aegisHoldReload && st.aegisGunRld <= 0) {
         if (bestTarget) {
           st.aegisGunIdle = 0;
@@ -2613,12 +2764,12 @@ function stepSim(dt) {
               speed: MG_SPD, dmg: 1, life: 165 / MG_SPD, maxLife: 165 / MG_SPD
             });
             if (st.ts) st.ts.aegisGunShots = (st.ts.aegisGunShots || 0) + 1;
-            st.aegisGunMag--; st.aegisGunCd = 0.25;
+            st.aegisGunMag--; st.aegisGunCd = 0.20;
             spawnExplosion(hq.x + Math.cos(lAng) * 16, hq.y + Math.sin(lAng) * 16, '#fef08a', 5);
             playSfx('gun');
             if (st.aegisGunMag <= 0) { st.aegisGunRld = 2.0; addText(hq.x, hq.y - 34, 'AEGIS GUN RELOAD', col); }
           }
-        } else if (st.aegisGunMag < 4) {
+        } else if (st.aegisGunMag < 5) {
           st.aegisGunIdle += dt;
           if (st.aegisGunIdle >= 1.0) { st.aegisGunRld = 2.0; st.aegisGunIdle = 0; addText(hq.x, hq.y - 34, 'AEGIS GUN RELOAD', col); }
         }
@@ -2645,7 +2796,7 @@ function stepSim(dt) {
         }
       }
     }
-    // v1.93 2★ ECM SUITE (BVR 2/2, 6.0s reload) & DIRCM POD (WVR 2/2, 6.0s reload)
+    // v2.05 2★ ECM SUITE (BVR 2/2, 6.0s reload) & DIRCM POD (WVR 2/2, 6.0s reload)
     if (st.ecmSuiteRld > 0) {
       st.ecmSuiteRld = Math.max(0, st.ecmSuiteRld - dt);
       if (st.ecmSuiteRld <= 0) st.ecmSuiteChg = 2;
@@ -2716,7 +2867,7 @@ function stepSim(dt) {
     if (j.life <= 0) sim.jamRings.splice(i, 1);
   }
 
-  // v1.93 Mid-Map Stealth Flying-Wing Capture Drone (44px KC-130 ring, 2.0s invulnerable orbit, 1 SUP instant + 5.0s lock/SUP #2, +1 CTRL pt/s)
+  // v2.05 Mid-Map Stealth Flying-Wing Capture Drone (44px KC-130 ring, 2.0s invulnerable orbit, 1 SUP instant + 5.0s lock/SUP #2, +1 CTRL pt/s)
   if (sim.midDrone && sim.time >= 4.0) {
     const md = sim.midDrone;
     const cx = sim.w / 2, cy = sim.h / 2;
@@ -2816,7 +2967,7 @@ function stepSim(dt) {
         const isBmbTg = isBomberKey(tg.role);
         const isJamTg = isJammerKey(tg.role);
         if (isJamTg) {
-          // v1.93 SUP drone refills FUEL + repairs +2 bulletHp for JAM (cancels RTB)
+          // v2.05 SUP drone refills FUEL + repairs +2 bulletHp for JAM (cancels RTB)
           const addFuel = tg.maxFuel - tg.fuel;
           tg.fuel = tg.maxFuel;
           const repHp = (tg.bulletHp < tg.maxBulletHp) ? Math.min(2, tg.maxBulletHp - tg.bulletHp) : 0;
@@ -2830,7 +2981,7 @@ function stepSim(dt) {
           spawnExplosion(tg.x, tg.y, '#38bdf8', 8);
           addText(tg.x, tg.y - 14, repHp > 0 ? `JAM FUEL +${repHp}HP` : 'JAM FUEL REFILL', '#7c3aed');
         } else if (isBmbTg) {
-          // v1.93 SUP drone refills CM + repairs +2 bulletHp for BMB (no bombs, fuel, or armor; never cancels BMB RTB)
+          // v2.05 SUP drone refills CM + repairs +2 bulletHp for BMB (no bombs, fuel, or armor; never cancels BMB RTB)
           const addF = tg.maxFlare - tg.flare;
           const addC = tg.maxChaff - tg.chaff;
           tg.flare = tg.maxFlare;
@@ -2884,13 +3035,15 @@ function stepSim(dt) {
         spawnExplosion(d.target.x, d.target.y, '#34d399', 8);
         addText(d.target.x, d.target.y - 14, `+${heal} DRONE`, '#059669');
       }
+      if (d.target) d.target.resupplyFxTimer = 2.0;
       playSfx('shield');
       sim.drones.splice(i, 1);
     }
   }
 
-  // v1.93 FINISH! Hunter Assignment: 1 closest ready LEAD/INT with AIR MG ammo per injured enemy (bulletHp <= 2, incl. RTB)
+  // v2.05 FINISH! Hunter Assignment + BMB HUNT! (1 closest ready LEAD/INT with AIR MG ammo per empty retreating BMB)
   const finishAssignments = new Map();
+  const bmbHuntAssignments = new Map();
   for (const tm of ['blue', 'red']) {
     const eTeam = tm === 'blue' ? 'red' : 'blue';
     const eBasePt = getBaseTarget(eTeam);
@@ -2920,27 +3073,56 @@ function stepSim(dt) {
         finishAssignments.set(bestH.uid, ie);
       }
     }
+    const emptyRetreatingBmbs = sim.units.filter(e =>
+      e.team === eTeam && e.alive && isBomberKey(e.role) &&
+      e.bombAmmo === 0 && e.state === 'rtb' &&
+      !(eHasAegis && Math.hypot(eBasePt.x - e.x, eBasePt.y - e.y) < 150)
+    );
+    for (const eb of emptyRetreatingBmbs) {
+      let bestH = null, bestD = Infinity;
+      for (const h of hunters) {
+        if (usedHunters.has(h.uid)) continue;
+        const d = Math.hypot(eb.x - h.x, eb.y - h.y);
+        if (d < bestD) { bestD = d; bestH = h; }
+      }
+      if (bestH) {
+        usedHunters.add(bestH.uid);
+        bmbHuntAssignments.set(bestH.uid, eb);
+      }
+    }
   }
 
   for (const u of sim.units) {
     if (!u.alive) {
-      if (gunOnlyMode && (u.respawnTimer || 0) > 0) {
+      if ((gunOnlyMode || isIntKey(u.role)) && (u.respawnTimer || 0) > 0) {
         u.respawnTimer = Math.max(0, u.respawnTimer - dt);
         if (u.respawnTimer <= 0) {
-          const rwy = getRunway(u.team);
+          const rwy = getRunway(u.team, sim.w, sim.h, u.lane || 0);
           u.alive = true;
           u.hp = u.maxHp;
           u.bulletHp = u.maxBulletHp;
           u.fuel = u.maxFuel;
+          u.gunAmmo = u.maxGunAmmo;
+          u.mslAmmo = u.maxMslAmmo;
           u.mgAmmo = u.maxMgAmmo;
-          u.mgCd = 0;
+          u.bombAmmo = u.maxBombAmmo;
+          u.flare = u.maxFlare;
+          u.chaff = u.maxChaff;
+          u.empStrikeReady = !gunOnlyMode && hasUpg(u.team, 'empstrike') && !isBomberKey(u.role) && !isJammerKey(u.role) && !isSupportKey(u.role);
+          u.energy = 1.0;
+          u.gLoad = 0;
+          u.cobraTimer = 0; u.cobraCd = 0;
+          u.gUnloadTimer = 0; u.extendTimer = 0;
+          u.empSlowTimer = 0; u.circleTimer = 0;
+          u.resupplyFxTimer = 0;
+          u.mgCd = 0; u.gunCd = 0; u.mslCd = 0;
           u.mgFlashTimer = 0;
           u.afterburner = false;
           u.evadeTimer = 0;
-          u.scale = 1.0;
-          u.x = rwy.x;
-          u.y = rwy.y;
-          u.angle = rwy.ang;
+          u.scale = 0.76;
+          u.x = rwy.start.x;
+          u.y = rwy.start.y;
+          u.angle = rwy.angle;
           u.vx = 0; u.vy = 0;
           u.state = 'takeoff';
           u.takeoffTimer = 0;
@@ -2952,6 +3134,7 @@ function stepSim(dt) {
     }
     if (u.jamBuffTimer > 0) u.jamBuffTimer = Math.max(0, u.jamBuffTimer - dt);
     if (u.evadeTimer > 0) u.evadeTimer = Math.max(0, u.evadeTimer - dt);
+    if (u.resupplyFxTimer > 0) u.resupplyFxTimer = Math.max(0, u.resupplyFxTimer - dt);
     if (u.bvrLaserCd > 0) u.bvrLaserCd = Math.max(0, u.bvrLaserCd - dt);
     if (u.wvrInterCd > 0) u.wvrInterCd = Math.max(0, u.wvrInterCd - dt);
     if (u.auraInterCd > 0) u.auraInterCd = Math.max(0, u.auraInterCd - dt);
@@ -3003,7 +3186,7 @@ function stepSim(dt) {
     if (u.passive === 'party_int' && u.madlCd <= 0 &&
         u.state !== 'rearming' && u.state !== 'landing' && u.state !== 'takeoff') {
       const cands = sim.units
-        .filter(a => a.alive && a.team === u.team && a.state !== 'rearming' && a.state !== 'landing' && a.state !== 'takeoff' && a.state !== 'tanker_refuel' && (a.madlShield || 0) < 1)
+        .filter(a => a.alive && a.team === u.team && a.state !== 'rearming' && a.state !== 'landing' && a.state !== 'takeoff' && a.state !== 'tanker_refuel' && a.state !== 'mid_capture' && (a.madlShield || 0) < 1)
         .sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))
         .slice(0, 1);
       let granted = 0;
@@ -3022,7 +3205,7 @@ function stepSim(dt) {
     if (u.passive === 'eots_int' && u.eotsCd <= 0 &&
         u.state !== 'rearming' && u.state !== 'landing' && u.state !== 'takeoff') {
       const cands = sim.units
-        .filter(a => a.alive && a.team === u.team && a.state !== 'rearming' && a.state !== 'landing' && a.state !== 'takeoff' && a.state !== 'tanker_refuel' && (a.eotsShield || 0) < 1)
+        .filter(a => a.alive && a.team === u.team && a.state !== 'rearming' && a.state !== 'landing' && a.state !== 'takeoff' && a.state !== 'tanker_refuel' && a.state !== 'mid_capture' && (a.eotsShield || 0) < 1)
         .sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))
         .slice(0, 1);
       let granted = 0;
@@ -3064,7 +3247,7 @@ function stepSim(dt) {
         const armorRepaired = (!u.isInitialLaunch && ((isBomberKey(u.role) && u.hp < u.maxHp) || (isLeadKey(u.role) && !u.armorShield)));
         if (!u.isInitialLaunch && isBomberKey(u.role)) u.hp = u.maxHp;
         if (u.role === 'lead') { u.armorCharges = Math.max(1, u.armorCharges || 0); u.armorShield = true; }
-        // v1.93 BMB dual-pair takeoff sync + JAM ready gate (parked invulnerably on runway)
+        // v2.05 BMB dual-pair takeoff sync + JAM ready gate (parked invulnerably on runway)
         if (!u.isInitialLaunch && isBomberKey(u.role)) {
           u._bmbRwyReady = true;
           const wingBmbs = sim.units.filter(a => a.team === u.team && a.alive && a.uid !== u.uid && isBomberKey(a.role));
@@ -3240,7 +3423,7 @@ function stepSim(dt) {
     }
 
     u.scale = 1.0;
-    // v1.93 AI Mid-Map Stealth Drone Rush (1 closest INT/LEAD per non-owning team when open)
+    // v2.05 AI Mid-Map Stealth Drone Rush (1 closest INT/LEAD per non-owning team when open)
     if (sim.midDrone && sim.time >= 4.0 && u.state === 'combat' && !sim.midDrone.busyUid && sim.midDrone.lockTimer <= 0 && sim.midDrone.owner !== u.team && (u.uid === sim.midDrone.rushBlue || u.uid === sim.midDrone.rushRed)) {
       const md = sim.midDrone;
       const dMd = Math.hypot(md.x - u.x, md.y - u.y);
@@ -3250,7 +3433,7 @@ function stepSim(dt) {
         md.rushRed = null;
         u.capTimer = 2.0;
         u.capAng = Math.atan2(u.y - md.y, u.x - md.x);
-        u.state = 'mid_capture';
+        u.state = 'mid_capture'; dropEnemyLocksOn(u);
         addText(u.x, u.y - 16, 'CAPTURING!', u.team === 'blue' ? '#2563eb' : '#dc2626');
         continue;
       }
@@ -3269,7 +3452,7 @@ function stepSim(dt) {
       u.fuel = Math.max(0.5, u.fuel - dt * 0.65);
       continue;
     }
-    const enemies = sim.units.filter(e => e.team !== u.team && e.alive && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel');
+    const enemies = sim.units.filter(e => e.team !== u.team && e.alive && e.state !== 'rearming' && e.state !== 'landing' && e.state !== 'takeoff' && e.state !== 'tanker_refuel' && e.state !== 'mid_capture');
     const allies = sim.units.filter(a => a.team === u.team && a.alive && a.uid !== u.uid);
 
     // Role Special Skills: Lead (2X next MSL buff every 8s), Jammer (ECM ring every 5s), Support (Repair drone every 6s)
@@ -3298,9 +3481,32 @@ function stepSim(dt) {
         }
       } else if (isJammerKey(u.role)) {
         u.roleSkillCd -= dt;
+        if (u._jamMoveTxtCd > 0) u._jamMoveTxtCd = Math.max(0, u._jamMoveTxtCd - dt);
+        const ownHome = getSamDomeCenter(u.team);
+        const pendingBmbs = allies.filter(a => isBomberKey(a.role) && a.alive && (a.state === 'rearming' || a.state === 'takeoff' || ((a.state === 'combat' || a.state === 'returning') && a.bombAmmo > 0 && !a._bmbJamSynced)));
+        // v2.05: Early AB Chase — once any unsynced BMB leaves own base (>= 120px) heading toward midfield,
+        // the standby/closest JAM immediately burns AB out of SAM DOME to escort & stay inside 300px for SYNC ECM!
+        const outboundBmbs = pendingBmbs.filter(a => (a.state === 'combat' || a.state === 'returning') && a.bombAmmo > 0 && !a._bmbJamSynced && Math.hypot(a.x - ownHome.x, a.y - ownHome.y) >= 120 && Math.hypot(eBase.x - a.x, eBase.y - a.y) >= 120);
+        const canChase = outboundBmbs.length > 0 && u.bulletHp > 1 && u.fuel > 1.5 && (u.roleSkillCd <= 2.5 || u._jamStandbyHold);
+        if (canChase) {
+          outboundBmbs.sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y));
+          const chaseBmb = outboundBmbs[0];
+          const otherCloserChaser = allies.some(a => isJammerKey(a.role) && a.alive && a.uid !== u.uid && a.bulletHp > 1 && a.fuel > 1.5 && (a.roleSkillCd <= 2.5 || a._jamStandbyHold) && (Math.hypot(a.x - chaseBmb.x, a.y - chaseBmb.y) < Math.hypot(u.x - chaseBmb.x, u.y - chaseBmb.y) - 5));
+          if (!otherCloserChaser) {
+            u._jamMoveGoal = { x: chaseBmb.x, y: chaseBmb.y, targetUid: chaseBmb.uid, mode: 'sync' };
+            u._jamChasingBmb = true;
+            if ((u._jamMoveTxtCd || 0) <= 0) {
+              u._jamMoveTxtCd = 2.6;
+              addText(u.x, u.y - 18, 'JAM ESCORT BMB!', '#7c3aed');
+            }
+          } else {
+            u._jamChasingBmb = false;
+          }
+        } else {
+          u._jamChasingBmb = false;
+        }
         if (u.roleSkillCd <= 0) {
           const squad = [u, ...allies].filter(a => a.alive);
-          const pendingBmbs = allies.filter(a => isBomberKey(a.role) && a.alive && (a.state === 'rearming' || a.state === 'takeoff' || ((a.state === 'combat' || a.state === 'returning') && a.bombAmmo > 0 && !a._bmbJamSynced)));
           const syncBmbs = pendingBmbs.filter(a => (a.state === 'combat' || a.state === 'returning') && a.bombAmmo > 0 && (() => {
             const d = Math.hypot(eBase.x - a.x, eBase.y - a.y);
             return d <= 225 && d >= 140;
@@ -3309,44 +3515,70 @@ function stepSim(dt) {
           const openingHold = teamSt && !teamSt._firstBmbJamDone && pendingBmbs.length > 0;
           const otherReadyJam = allies.some(a => isJammerKey(a.role) && a.alive && a.uid !== u.uid && a.roleSkillCd <= 0 && !a._jamStandbyHold);
           if (syncBmbs.length > 0 && !squad.some(a => (a.jamBuffTimer || 0) > 0.5)) {
-            const ecmUp = hasUpg(u.team, 'ecmp');
-            u.roleSkillCd = ecmUp ? 6.0 : 8.0;
-            for (const a of squad) {
-              a.jamBuffTimer = 2.0;
-              a.jamOwner = u;
+            syncBmbs.sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y));
+            const tgtBmb = syncBmbs[0];
+            const distBmb = Math.hypot(tgtBmb.x - u.x, tgtBmb.y - u.y);
+            if (distBmb <= JAM_RNG) {
+              const ecmUp = hasUpg(u.team, 'ecmp');
+              u.roleSkillCd = ecmUp ? 6.0 : 8.0;
+              applyJamBuffInRange(u, squad, JAM_RNG);
+              for (const b of syncBmbs) {
+                if (Math.hypot(b.x - u.x, b.y - u.y) <= JAM_RNG) b._bmbJamSynced = true;
+              }
+              if (teamSt) teamSt._firstBmbJamDone = true;
+              u._jamStandbyShown = false;
+              u._jamStandbyHold = false;
+              u._jamMoveGoal = null;
+              u._jamChasingBmb = false;
+              if (teamSt && teamSt.ts) teamSt.ts.ecmCasts++;
+              addText(u.x, u.y - 18, 'SYNC ECM: BMB!', '#7c3aed');
+              playSfx('jam');
+              if (u.team === 'blue') speakSkillCallout('ECM active.');
+            } else {
+              u._jamMoveGoal = { x: tgtBmb.x, y: tgtBmb.y, targetUid: tgtBmb.uid, mode: 'sync' };
+              u.roleSkillCd = 0.05;
+              if ((u._jamMoveTxtCd || 0) <= 0) {
+                u._jamMoveTxtCd = 2.5;
+                addText(u.x, u.y - 18, 'JAM SYNCING', '#7c3aed');
+              }
             }
-            for (const b of syncBmbs) b._bmbJamSynced = true;
-            if (teamSt) teamSt._firstBmbJamDone = true;
-            u._jamStandbyShown = false;
-            u._jamStandbyHold = false;
-            if (teamSt && teamSt.ts) teamSt.ts.ecmCasts++;
-            addText(u.x, u.y - 18, 'SYNC ECM: BMB!', '#7c3aed');
-            playSfx('jam');
-            if (u.team === 'blue') speakSkillCallout('ECM active.');
           } else if ((pendingBmbs.length > 0 || openingHold) && !otherReadyJam) {
-            // v1.93 Keep at least 1 JAM charge ready on standby at match start & whenever a BMB wave is pending
+            // Keep at least 1 JAM charge ready on standby at match start & whenever a BMB wave is pending
             u.roleSkillCd = 0.05;
             u._jamStandbyHold = true;
+            if (!u._jamChasingBmb) u._jamMoveGoal = null;
             if (!u._jamStandbyShown) {
               u._jamStandbyShown = true;
               addText(u.x, u.y - 18, 'ECM STANDBY', '#7c3aed');
             }
           } else if (squad.some(a => (a.jamBuffTimer || 0) > 0.05)) {
             u.roleSkillCd = 0.25;
+            if (!u._jamChasingBmb) u._jamMoveGoal = null;
           } else {
-            const ecmUp = hasUpg(u.team, 'ecmp');
-            u.roleSkillCd = ecmUp ? 6.0 : 8.0;
-            for (const a of squad) {
-              a.jamBuffTimer = 2.0;
-              a.jamOwner = u;
+            const eligible = squad.filter(a => a.state !== 'rearming' && a.state !== 'landing' && a.state !== 'takeoff' && a.state !== 'tanker_refuel' && a.state !== 'mid_capture');
+            const opt = computeOptimalJamPoint(u, eligible, JAM_RNG);
+            if (!opt.needMove || Math.hypot(opt.x - u.x, opt.y - u.y) <= 18) {
+              const ecmUp = hasUpg(u.team, 'ecmp');
+              u.roleSkillCd = ecmUp ? 6.0 : 8.0;
+              applyJamBuffInRange(u, squad, JAM_RNG);
+              u._jamStandbyShown = false;
+              u._jamStandbyHold = false;
+              if (!u._jamChasingBmb) u._jamMoveGoal = null;
+              if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.ecmCasts++;
+              addText(u.x, u.y - 18, ecmUp ? 'SQUAD ECM 2S (6S CD)!' : 'SQUAD ECM 2S!', '#7c3aed');
+              playSfx('jam');
+              if (u.team === 'blue') speakSkillCallout('ECM active.');
+            } else {
+              u._jamMoveGoal = { x: opt.x, y: opt.y, targetCount: opt.count, mode: 'squad' };
+              u.roleSkillCd = 0.05;
+              if ((u._jamMoveTxtCd || 0) <= 0) {
+                u._jamMoveTxtCd = 2.5;
+                addText(u.x, u.y - 18, 'JAM MOVING', '#7c3aed');
+              }
             }
-            u._jamStandbyShown = false;
-            u._jamStandbyHold = false;
-            if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.ecmCasts++;
-            addText(u.x, u.y - 18, ecmUp ? 'SQUAD ECM 2S (6S CD)!' : 'SQUAD ECM 2S!', '#7c3aed');
-            playSfx('jam');
-            if (u.team === 'blue') speakSkillCallout('ECM active.');
           }
+        } else if (!u._jamChasingBmb) {
+          u._jamMoveGoal = null;
         }
       } else if (u.role === 'support') {
         u.roleSkillCd -= dt;
@@ -3395,19 +3627,32 @@ function stepSim(dt) {
             } else {
               needAllies.sort((a, b) => (roleRank(b) - roleRank(a)) || ((a.hp / a.maxHp) - (b.hp / b.maxHp)));
             }
-            sim.drones.push({ team: u.team, owner: u, x: u.x, y: u.y, target: needAllies[0], life: 4.5 });
-            if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.dronesSent++;
-            addText(u.x, u.y - 18, oneHitMode ? 'SUPPLY DRONE' : 'DRONE OUT', oneHitMode ? '#0284c7' : '#059669');
-            if (u.team === 'blue') speakSkillCallout('Supply drone out.');
-            u.roleSkillCd = hasUpg(u.team, 'drturbo') ? 4.0 : 6.0;
+            const supTgt = needAllies[0];
+            if (Math.hypot(supTgt.x - u.x, supTgt.y - u.y) <= SUP_DISPATCH_RNG) {
+              sim.drones.push({ team: u.team, owner: u, x: u.x, y: u.y, target: supTgt, life: 4.5 });
+              if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.dronesSent++;
+              addText(u.x, u.y - 18, oneHitMode ? 'SUPPLY DRONE' : 'DRONE OUT', oneHitMode ? '#0284c7' : '#059669');
+              if (u.team === 'blue') speakSkillCallout('Supply drone out.');
+              u.roleSkillCd = hasUpg(u.team, 'drturbo') ? 4.0 : 6.0;
+              u._supMoveTarget = null;
+            } else {
+              u._supMoveTarget = supTgt;
+              u.roleSkillCd = 0.05;
+              if (u._supMoveTxtCd > 0) u._supMoveTxtCd = Math.max(0, u._supMoveTxtCd - dt);
+              if ((u._supMoveTxtCd || 0) <= 0) {
+                u._supMoveTxtCd = 2.5;
+                addText(u.x, u.y - 18, 'SUP MOVING', '#0284c7');
+              }
+            }
           } else {
+            u._supMoveTarget = null;
             u.roleSkillCd = 1.0;
           }
         }
       }
     }
 
-    // v1.93 LEAD Laser Missile Intercept (2/2 mag, 5.0s reload cd, 50px radius, BVR/WVR missiles only)
+    // v2.05 LEAD Laser Missile Intercept (2/2 mag, 5.0s reload cd, 50px radius, BVR/WVR missiles only)
     if (!gunOnlyMode && isLeadKey(u.role) && (u.state === 'combat' || u.state === 'returning')) {
       if ((u.leadLaserCd || 0) > 0) {
         u.leadLaserCd = Math.max(0, u.leadLaserCd - dt);
@@ -3434,8 +3679,8 @@ function stepSim(dt) {
       }
     }
 
-    let target = null, dx = 0, dy = 0, dist = 9999, wvrCounterThreat = false, tailChaseTarget = false, finishChaseTarget = false, escortBmb = null, escortRejoin = false;
-    // v1.93 Direct BMB AB Rush: after runway JAM-ready gate, immediately rush enemy HQ with AB 1.7x, then AB RTB home!
+    let target = null, dx = 0, dy = 0, dist = 9999, wvrCounterThreat = false, tailChaseTarget = false, finishChaseTarget = false, bmbHuntChase = false, escortBmb = null, escortRejoin = false;
+    // v2.05 Direct BMB AB Rush: after runway JAM-ready gate, immediately rush enemy HQ with AB 1.7x, then AB RTB home!
     let bmbHoldForAegis = false;
     if (isBomberKey(u.role) && u.bombAmmo > 0 && sim[eTeam].baseHp > 0 && (u.state === 'combat' || u.state === 'returning')) {
       target = eBase;
@@ -3480,7 +3725,7 @@ function stepSim(dt) {
       }
       target = pickTargetByPriority(u, enemies);
       let bestD = target ? Math.hypot(target.x - u.x, target.y - u.y) : Infinity;
-      // v1.93 WVR Break-Off & Counter: when locked or shot at by another enemy, break off and counter the attacker first
+      // v2.05 WVR Break-Off & Counter: when locked or shot at by another enemy, break off and counter the attacker first
       if (u._wvrCounterCd > 0) u._wvrCounterCd = Math.max(0, u._wvrCounterCd - dt);
       if (!isAux && !isBomberKey(u.role) && !escortBmb && u.doctrine === 'wvr' && (u.state === 'combat' || u.state === 'returning')) {
         let threat = null, threatD = Infinity;
@@ -3511,7 +3756,7 @@ function stepSim(dt) {
           }
         }
       }
-      // v1.93 Tail-Chase Offense: seek enemy jet showing its back (rear-aspect <= 65 deg within 340px), AF in & shoot from behind
+      // v2.05 Tail-Chase Offense: seek enemy jet showing its back (rear-aspect <= 65 deg within 340px), AF in & shoot from behind
       tailChaseTarget = false;
       if (u._tailChaseCd > 0) u._tailChaseCd = Math.max(0, u._tailChaseCd - dt);
       if (u._hardBreakCd > 0) u._hardBreakCd = Math.max(0, u._hardBreakCd - dt);
@@ -3540,9 +3785,12 @@ function stepSim(dt) {
         }
       }
       finishChaseTarget = false;
+      bmbHuntChase = false;
       if (u._finishCd > 0) u._finishCd = Math.max(0, u._finishCd - dt);
+      if (u._bmbHuntCd > 0) u._bmbHuntCd = Math.max(0, u._bmbHuntCd - dt);
       if (!isAux && !isBomberKey(u.role) && !wvrCounterThreat && !escortBmb && (u.state === 'combat' || u.state === 'returning')) {
         const fTarget = finishAssignments.get(u.uid);
+        const bTarget = !fTarget ? bmbHuntAssignments.get(u.uid) : null;
         if (fTarget && fTarget.alive) {
           target = fTarget;
           bestD = Math.hypot(fTarget.x - u.x, fTarget.y - u.y);
@@ -3551,6 +3799,15 @@ function stepSim(dt) {
           if ((u._finishCd || 0) <= 0) {
             u._finishCd = 3.0;
             addText(u.x, u.y - 16, 'FINISH!', '#e11d48');
+          }
+        } else if (bTarget && bTarget.alive && bTarget.bombAmmo === 0 && bTarget.state === 'rtb') {
+          target = bTarget;
+          bestD = Math.hypot(bTarget.x - u.x, bTarget.y - u.y);
+          tailChaseTarget = false;
+          bmbHuntChase = true;
+          if ((u._bmbHuntCd || 0) <= 0) {
+            u._bmbHuntCd = 3.0;
+            addText(u.x, u.y - 16, 'BMB HUNT!', '#ea580c');
           }
         }
       }
@@ -3592,33 +3849,62 @@ function stepSim(dt) {
         dist = Math.hypot(dx, dy) || 1;
         // Match BMB speed when close (applied below after speedMult init)
       } else if (isAux) {
-        // v1.93 JAM & SUP orbit inside own SAM DOME (<=78px) at normal speed; lateral jink strictly inside dome when chased
+        // v2.05 JAM & SUP orbit inside own SAM DOME (<=78px), or sprint out with AB when needed for 300px SUP/JAM cast
         const ownBase = getSamDomeCenter(u.team);
-        const orbitR = isSupportKey(u.role) ? 32 : (u.role === 'jammer2' ? 48 : 40);
-        if (!u._samOrbitDir) u._samOrbitDir = (u.role === 'jammer2') ? -1 : 1;
-        if (u._samJinkCd > 0) u._samJinkCd = Math.max(0, u._samJinkCd - dt);
-        if (u._samJinkTxtCd > 0) u._samJinkTxtCd = Math.max(0, u._samJinkTxtCd - dt);
-        const threat = enemies.find(e => e.alive && !isJammerKey(e.role) && !isSupportKey(e.role) && Math.hypot(e.x - u.x, e.y - u.y) <= 140);
-        if (threat && u._samJinkCd <= 0) {
-          u._samOrbitDir = -u._samOrbitDir;
-          u._samJinkCd = 1.4;
-          if ((u._samJinkTxtCd || 0) <= 0) {
-            u._samJinkTxtCd = 2.6;
-            addText(u.x, u.y - 16, 'JINK SAM!', isJammerKey(u.role) ? '#7c3aed' : '#0284c7');
+        let exitGoal = null;
+        if (isSupportKey(u.role) && u._supMoveTarget) {
+          const st = u._supMoveTarget;
+          if (!st.alive || st.state === 'rearming' || st.state === 'landing' || u.bulletHp <= 1) {
+            u._supMoveTarget = null;
+          } else {
+            exitGoal = { x: st.x, y: st.y };
+          }
+        } else if (isJammerKey(u.role) && u._jamMoveGoal) {
+          const jg = u._jamMoveGoal;
+          if (u.bulletHp <= 1) {
+            u._jamMoveGoal = null;
+          } else if (jg.mode === 'sync' && jg.targetUid) {
+            const bm = allies.find(a => a.uid === jg.targetUid && a.alive && a.bombAmmo > 0 && (a.state === 'combat' || a.state === 'returning'));
+            if (!bm) u._jamMoveGoal = null;
+            else { jg.x = bm.x; jg.y = bm.y; exitGoal = { x: bm.x, y: bm.y }; }
+          } else {
+            exitGoal = { x: jg.x, y: jg.y };
           }
         }
-        const curAng = Math.atan2(u.y - ownBase.y, u.x - ownBase.x);
-        const dFromBase = Math.hypot(u.x - ownBase.x, u.y - ownBase.y);
-        if (dFromBase > 60) {
-          dx = ownBase.x - u.x; dy = ownBase.y - u.y;
+        if (exitGoal) {
+          u._auxExitActive = true;
+          u._auxExitGoal = exitGoal;
+          dx = exitGoal.x - u.x; dy = exitGoal.y - u.y;
+          dist = Math.hypot(dx, dy) || 1;
         } else {
-          const targetR = threat ? Math.max(28, Math.min(54, orbitR + 6)) : orbitR;
-          const stepAng = curAng + u._samOrbitDir * 0.65;
-          const gx = ownBase.x + Math.cos(stepAng) * targetR;
-          const gy = ownBase.y + Math.sin(stepAng) * targetR;
-          dx = gx - u.x; dy = gy - u.y;
+          u._auxExitActive = false;
+          u._auxExitGoal = null;
+          const orbitR = isSupportKey(u.role) ? 32 : (u.role === 'jammer2' ? 48 : 40);
+          if (!u._samOrbitDir) u._samOrbitDir = (u.role === 'jammer2') ? -1 : 1;
+          if (u._samJinkCd > 0) u._samJinkCd = Math.max(0, u._samJinkCd - dt);
+          if (u._samJinkTxtCd > 0) u._samJinkTxtCd = Math.max(0, u._samJinkTxtCd - dt);
+          const threat = enemies.find(e => e.alive && !isJammerKey(e.role) && !isSupportKey(e.role) && Math.hypot(e.x - u.x, e.y - u.y) <= 140);
+          if (threat && u._samJinkCd <= 0) {
+            u._samOrbitDir = -u._samOrbitDir;
+            u._samJinkCd = 1.4;
+            if ((u._samJinkTxtCd || 0) <= 0) {
+              u._samJinkTxtCd = 2.6;
+              addText(u.x, u.y - 16, 'JINK SAM!', isJammerKey(u.role) ? '#7c3aed' : '#0284c7');
+            }
+          }
+          const curAng = Math.atan2(u.y - ownBase.y, u.x - ownBase.x);
+          const dFromBase = Math.hypot(u.x - ownBase.x, u.y - ownBase.y);
+          if (dFromBase > 60) {
+            dx = ownBase.x - u.x; dy = ownBase.y - u.y;
+          } else {
+            const targetR = threat ? Math.max(28, Math.min(54, orbitR + 6)) : orbitR;
+            const stepAng = curAng + u._samOrbitDir * 0.65;
+            const gx = ownBase.x + Math.cos(stepAng) * targetR;
+            const gy = ownBase.y + Math.sin(stepAng) * targetR;
+            dx = gx - u.x; dy = gy - u.y;
+          }
+          dist = Math.hypot(dx, dy) || 1;
         }
-        dist = Math.hypot(dx, dy) || 1;
       } else if (target) {
         dx = target.x - u.x; dy = target.y - u.y;
         dist = Math.hypot(dx, dy) || 1;
@@ -3636,7 +3922,7 @@ function stepSim(dt) {
     if (u.state === 'rtb') {
       u.rtbTimer = (u.rtbTimer || 0) + dt;
       const tk = sim[u.team] && sim[u.team].kc130;
-      const tkFree = !isBomberKey(u.role) && tk && (!tk.busyUid || tk.busyUid === u.uid); // v1.93: BMB always RTB to runway
+      const tkFree = !isBomberKey(u.role) && tk && (!tk.busyUid || tk.busyUid === u.uid); // v2.05: BMB always RTB to runway
       if (tkFree) {
         const distTk = Math.hypot(tk.x - u.x, tk.y - u.y);
         u.afterburner = distTk > 80;
@@ -3644,7 +3930,7 @@ function stepSim(dt) {
         desiredAngle = Math.atan2(tk.y - u.y, tk.x - u.x);
         if (distTk < 44) {
           tk.busyUid = u.uid;
-          u.state = 'tanker_refuel';
+          u.state = 'tanker_refuel'; dropEnemyLocksOn(u);
           u.refuelTimer = 2.0;
           u.refuelAng = Math.atan2(u.y - tk.y, u.x - tk.x);
           u.rtbTimer = 0;
@@ -3693,8 +3979,11 @@ function stepSim(dt) {
         if (u.afterburner) speedMult = u.abMax || 2.0;
       }
       if (isJammerKey(u.role) || isSupportKey(u.role)) {
-        // v1.93: JAM & SUP stay orbiting inside own SAM DOME (handled in isAux block above); normal cruise speed
-        u.afterburner = false;
+        // v2.05: JAM & SUP use AB when exiting SAM DOME to dispatch/cast within 300px or sprinting back inside
+        const _auxHome = getSamDomeCenter(u.team);
+        const _auxDistHome = Math.hypot(u.x - _auxHome.x, u.y - _auxHome.y);
+        u.afterburner = !!(u._auxExitActive || _auxDistHome > 60) && u.fuel > 0.5;
+        if (u.afterburner) speedMult = u.abMax || 2.0;
         speedMult = 1.0;
       } else if (target && !target.isBase && (!teamTactics[u.team] || teamTactics[u.team].doctrineOn)) {
         if (!gunOnlyMode && u.doctrine === 'bvr') {
@@ -3712,13 +4001,23 @@ function stepSim(dt) {
             speedMult = Math.max(speedMult, u.abMax || 2.0);
           }
         }
-        // v1.93 Rear-Aspect AF Tail-Chase: burn AF to close into rear firing cone
-        if ((tailChaseTarget && dist > 65 && u.fuel > 2.2) || (finishChaseTarget && dist > 60 && u.fuel > 2.0)) {
+        // v2.05 Rear-Aspect AF Tail-Chase & BMB HUNT! (aim 38px behind empty retreating BMB)
+        if (bmbHuntChase && target && !target.isBase) {
+          if (dist > 48) {
+            const tailX = target.x - Math.cos(target.angle) * 38;
+            const tailY = target.y - Math.sin(target.angle) * 38;
+            desiredAngle = Math.atan2(tailY - u.y, tailX - u.x);
+          }
+          if (dist > 55 && u.fuel > 2.0) {
+            u.afterburner = true;
+            speedMult = Math.max(speedMult, u.abMax || 2.0);
+          }
+        } else if ((tailChaseTarget && dist > 65 && u.fuel > 2.2) || (finishChaseTarget && dist > 60 && u.fuel > 2.0)) {
           u.afterburner = true;
           speedMult = Math.max(speedMult, u.abMax || 2.0);
         }
       }
-      // v1.93 Defensive AF Hard Break: when an enemy fighter is on our tail (<= 210px, rear +-60 deg), break hard with AF!
+      // v2.05 Defensive AF Hard Break: when an enemy fighter is on our tail (<= 210px, rear +-60 deg), break hard with AF!
       u._hardBreakActive = false;
       if (!isJammerKey(u.role) && !isSupportKey(u.role) && !isBomberKey(u.role) && !(escortBmb && escortRejoin) && (u.state === 'combat' || u.state === 'returning')) {
         let rearThreat = null, rearD = 210;
@@ -3776,18 +4075,133 @@ function stepSim(dt) {
       }
     }
 
+    // v2.05 Realistic Dogfight: Su-Family Cobra, Energy Bleed, G-Load/G-LOC (UCAV EDI immune), & Anti-Circle Break-Extend/Reversal
+    if (u.cobraCd > 0) u.cobraCd = Math.max(0, u.cobraCd - dt);
+    if (u.cobraTimer > 0) u.cobraTimer = Math.max(0, u.cobraTimer - dt);
+    if (u.gUnloadTimer > 0) u.gUnloadTimer = Math.max(0, u.gUnloadTimer - dt);
+    if (u.extendTimer > 0) u.extendTimer = Math.max(0, u.extendTimer - dt);
+    if (u.dogfightTxtCd > 0) u.dogfightTxtCd = Math.max(0, u.dogfightTxtCd - dt);
+    const inActiveDogfight = !isJammerKey(u.role) && !isSupportKey(u.role) && !isBomberKey(u.role) && (u.state === 'combat' || u.state === 'returning') && target && !target.isBase && target.alive;
+    // Trigger Su-family Pugachev's Cobra when an enemy fighter is chasing close behind or in tight WVR duel
+    if (inActiveDogfight && isSuFamily(u) && u.cobraCd <= 0 && u.cobraTimer <= 0 && u.gUnloadTimer <= 0 && (u.energy ?? 1) >= 0.55) {
+      let tailDanger = false;
+      for (const e of enemies) {
+        if (!e.alive || isJammerKey(e.role) || isSupportKey(e.role) || isBomberKey(e.role)) continue;
+        const ed = Math.hypot(e.x - u.x, e.y - u.y);
+        if (ed <= 190) {
+          let eBack = Math.atan2(u.y - e.y, u.x - e.x) - e.angle;
+          while (eBack > Math.PI) eBack -= Math.PI * 2;
+          while (eBack < -Math.PI) eBack += Math.PI * 2;
+          let rel = Math.atan2(e.y - u.y, e.x - u.x) - (u.angle + Math.PI);
+          while (rel > Math.PI) rel -= Math.PI * 2;
+          while (rel < -Math.PI) rel += Math.PI * 2;
+          if (Math.abs(rel) <= 1.13 && Math.abs(eBack) <= 1.13) { tailDanger = true; break; }
+        }
+      }
+      if (tailDanger || dist <= 145) {
+        u.cobraTimer = 1.1;
+        u.cobraCd = 8.0;
+        u.circleTimer = 0;
+        u.extendTimer = 0;
+        u.afterburner = true;
+        if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.cobras = (sim[u.team].ts.cobras || 0) + 1;
+        addText(u.x, u.y - 22, 'COBRA!', '#f43f5e');
+        for (let ci = 0; ci < 10; ci++) {
+          const ca = u.angle + (Math.random() - 0.5) * 2.2;
+          sim.particles.push({
+            x: u.x, y: u.y,
+            vx: Math.cos(ca) * (18 + Math.random() * 26), vy: Math.sin(ca) * (18 + Math.random() * 26),
+            r: 2.8 + Math.random() * 2.6, color: '#f8fafc', life: 0.45 + Math.random() * 0.25, maxLife: 0.7
+          });
+        }
+      }
+    }
+    // Override desiredAngle during G-LOC Unload or Anti-Circle Extend to break turning circles cleanly
+    if (inActiveDogfight && u.cobraTimer <= 0 && (u.gUnloadTimer > 0 || u.extendTimer > 0)) {
+      // v2.05 Reflect extendAng smoothly inward if near arena border so jets never slide along the glass
+      const EM_REF = 55;
+      let ex = Math.cos(u.extendAng), ey = Math.sin(u.extendAng);
+      if (u.x < EM_REF && ex < 0) ex = Math.abs(ex);
+      if (u.x > sim.w - EM_REF && ex > 0) ex = -Math.abs(ex);
+      if (u.y < EM_REF && ey < 0) ey = Math.abs(ey);
+      if (u.y > sim.h - EM_REF && ey > 0) ey = -Math.abs(ey);
+      u.extendAng = Math.atan2(ey, ex);
+      desiredAngle = u.extendAng;
+      if (u.extendTimer > 0 && u.fuel > 1.2) {
+        u.afterburner = true;
+        speedMult = Math.max(speedMult, u.abMax || 2.0);
+      }
+    }
+    // v2.05 Soft Boundary Turn-Back (55px margin): banked turn away from edges before hitting hard 16px clamp
+    let edgeTurnBoost = 1.0;
+    if (u.state === 'combat' || u.state === 'returning') {
+      const EDGE_MARGIN = 55;
+      let pushX = 0, pushY = 0;
+      if (u.x < EDGE_MARGIN) pushX = (EDGE_MARGIN - u.x) / EDGE_MARGIN;
+      else if (u.x > sim.w - EDGE_MARGIN) pushX = -((u.x - (sim.w - EDGE_MARGIN)) / EDGE_MARGIN);
+      if (u.y < EDGE_MARGIN) pushY = (EDGE_MARGIN - u.y) / EDGE_MARGIN;
+      else if (u.y > sim.h - EDGE_MARGIN) pushY = -((u.y - (sim.h - EDGE_MARGIN)) / EDGE_MARGIN);
+      const pushMag = Math.hypot(pushX, pushY);
+      if (pushMag > 0.01) {
+        const inwardAng = Math.atan2(
+          (sim.h * 0.5 - u.y) * 0.25 + pushY * 220,
+          (sim.w * 0.5 - u.x) * 0.25 + pushX * 220
+        );
+        let dIn = inwardAng - desiredAngle;
+        while (dIn > Math.PI) dIn -= Math.PI * 2;
+        while (dIn < -Math.PI) dIn += Math.PI * 2;
+        const blend = Math.min(1.0, pushMag * 1.45);
+        desiredAngle += dIn * blend;
+        if (pushMag > 0.36) edgeTurnBoost = 1.35;
+      }
+    }
     let diff = desiredAngle - u.angle;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
-    const tRate = u.state === 'rtb' ? Math.max(u.turnRate * 1.8, 6.0) : u.turnRate * (u.afterburner ? 1.35 : 1) * (u._hardBreakActive ? 1.45 : 1);
+    // v2.05 Low-Speed Turn Authority (aeroAuth) & Thrust Vectoring (TV)
+    let aeroAuth = 1.0;
+    if (u.state !== 'rtb' && u.cobraTimer <= 0.6) {
+      let estSpd = speedMult;
+      if (isBomberKey(u.role) && !bmbHoldForAegis && u.bombAmmo > 0 && sim[eTeam].baseHp > 0 && (u.state === 'combat' || u.state === 'returning') && u.fuel > 0.4) {
+        estSpd = Math.max(estSpd, u.abMax || 1.7);
+      }
+      if (isBomberKey(u.role) && u.bombAmmo > 0) estSpd *= 0.75;
+      if ((u.empSlowTimer || 0) > 0) estSpd *= 0.50;
+      if (u.alive && u.bulletHp <= 2 && u.state !== 'rearming') estSpd *= 0.75;
+      if (u.cobraTimer > 0) estSpd = Math.max(estSpd, 1.35);
+      else if (u.state === 'combat' || u.state === 'returning') estSpd *= Math.max(0.38, Math.min(1.0, u.energy ?? 1.0));
+
+      const speedRatio = Math.max(0, Math.min(1.0, estSpd));
+      const tvActive = hasThrustVectoring(u);
+      if (speedRatio < 0.85) {
+        const floor = tvActive ? 0.78 : 0.32;
+        const norm = Math.max(0, Math.min(1.0, (speedRatio - 0.38) / (0.85 - 0.38)));
+        aeroAuth = floor + (1.0 - floor) * norm;
+      }
+      // AI recovery: non-TV jet flying sluggishly burns brief AB to rebuild speed & turn authority
+      if (!tvActive && speedRatio < 0.60 && (u.state === 'combat' || u.state === 'returning') && u.fuel > 0.8 && !u.afterburner && (u.empSlowTimer || 0) <= 0) {
+        u.afterburner = true;
+        speedMult = Math.max(speedMult, Math.min(u.abMax || 1.7, 1.35));
+      }
+    }
+    u.aeroAuth = aeroAuth;
+    let tRate = u.state === 'rtb' ? Math.max(u.turnRate * 1.8, 6.0) : u.turnRate * (u.afterburner ? 1.35 : 1) * (u._hardBreakActive ? 1.45 : 1) * edgeTurnBoost;
+    if (u.cobraTimer > 0.6) {
+      tRate *= 3.0; // Rapid high-AoA Cobra pitch-up snap
+    } else {
+      tRate *= aeroAuth; // v2.05 Scale turn rate by low-speed aero authority (TV 0.78x / non-TV 0.32x floor)
+      if (u.gUnloadTimer > 0 && !isUnmannedJet(u)) {
+        tRate *= 0.55; // G-LOC unload turn cap
+      }
+    }
     u.angle += Math.max(-tRate * dt, Math.min(tRate * dt, diff));
 
-    // v1.93 Apply BMB AB Rush FIRST, then heavy bomb payload penalty (-25%) so loaded BMB actually flies at 1.275x (1.7 * 0.75)
+    // v2.05 Apply BMB AB Rush FIRST, then heavy bomb payload penalty (-25%) so loaded BMB actually flies at 1.275x (1.7 * 0.75)
     if (isBomberKey(u.role) && !bmbHoldForAegis && u.bombAmmo > 0 && sim[eTeam].baseHp > 0 && (u.state === 'combat' || u.state === 'returning') && u.fuel > 0.4) { u.afterburner = true; speedMult = Math.max(speedMult, u.abMax || 1.7); }
     if (isBomberKey(u.role) && u.bombAmmo > 0) speedMult *= 0.75;
     // EMP MSL slow debuff (-50% speed)
     if ((u.empSlowTimer || 0) > 0) speedMult *= 0.50;
-    // v1.93 Bullet injury (<= 2 bulletHp left): smoke trail, 75% speed, ALL jets (incl. BMB) rush RTB REPAIR with AF/AB!
+    // v2.05 Bullet injury (<= 2 bulletHp left): smoke trail, 75% speed, ALL jets (incl. BMB) rush RTB REPAIR with AF/AB!
     if (u.alive && u.bulletHp <= 2 && u.state !== 'rearming') {
       speedMult *= 0.75;
       if (Math.random() < 0.60) {
@@ -3812,6 +4226,14 @@ function stepSim(dt) {
         speedMult = Math.max(speedMult, (u.abMax || 2.0) * 0.75);
       }
     }
+    if (u.cobraTimer > 0.6) {
+      speedMult *= 0.28; // Cobra airbrake deceleration to force attacker overshoot
+    } else if (u.cobraTimer > 0) {
+      speedMult = Math.max(speedMult, 1.35); // Snap-shot AB recovery
+      u.afterburner = true;
+    } else if (u.state === 'combat' || u.state === 'returning') {
+      speedMult *= Math.max(0.38, Math.min(1.0, u.energy ?? 1.0));
+    }
     u.vx = Math.cos(u.angle) * u.speed * speedMult;
     u.vy = Math.sin(u.angle) * u.speed * speedMult;
 
@@ -3835,6 +4257,61 @@ function stepSim(dt) {
     while (angDelta < -Math.PI) angDelta += Math.PI * 2;
     u.prevAngle = u.angle;
     const turnRateActual = dt > 0 ? Math.abs(angDelta) / dt : 0;
+    if (u.state === 'combat' || u.state === 'returning') {
+      // Energy bleed during sustained high-G turns; recovers when flying straight / burning AB
+      if (turnRateActual > 1.6 && u.cobraTimer <= 0) {
+        const bleed = (turnRateActual - 1.6) * 0.11 * dt;
+        u.energy = Math.max(0.38, (u.energy ?? 1.0) - bleed);
+      } else if (u.cobraTimer > 0.6) {
+        u.energy = Math.max(0.38, (u.energy ?? 1.0) - 0.35 * dt);
+      } else {
+        const recov = (u.afterburner ? 0.34 : 0.20) * dt;
+        u.energy = Math.min(1.0, (u.energy ?? 1.0) + recov);
+      }
+      // Pilot G-Load & G-LOC unload (UCAV EDI is unmanned -> immune to G-LOC!)
+      if (!isUnmannedJet(u)) {
+        if (turnRateActual > 1.6) {
+          u.gLoad = Math.min(100, (u.gLoad || 0) + (turnRateActual - 1.4) * 9.5 * dt);
+        } else {
+          u.gLoad = Math.max(0, (u.gLoad || 0) - 30.0 * dt);
+        }
+        if (u.gLoad >= 85 && u.gUnloadTimer <= 0 && u.cobraTimer <= 0) {
+          u.gUnloadTimer = 1.25;
+          u.gLoad = 45;
+          u.extendAng = u.angle;
+          if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.gUnloads = (sim[u.team].ts.gUnloads || 0) + 1;
+          if (u.dogfightTxtCd <= 0) { u.dogfightTxtCd = 2.4; addText(u.x, u.y - 18, 'HIGH-G UNLOAD!', '#f59e0b'); }
+        }
+      } else {
+        u.gLoad = 0;
+      }
+      // Anti-Turning-Circle: break out after 2.8s of tight circling
+      if (!isJammerKey(u.role) && !isSupportKey(u.role) && !isBomberKey(u.role) && target && !target.isBase && dist <= 190 && turnRateActual > 1.4 && u.cobraTimer <= 0 && u.extendTimer <= 0 && u.gUnloadTimer <= 0) {
+        u.circleTimer = (u.circleTimer || 0) + dt;
+        if (u.circleTimer >= 2.4) {
+          u.circleTimer = 0;
+          if (u.doctrine === 'wvr' && u.turnRate >= 3.8 && Math.random() < 0.45) {
+            // Reversal: flip heading sharply to force attacker overshoot
+            u.angle += Math.PI * (Math.random() < 0.5 ? 0.65 : -0.65);
+            u.afterburner = u.fuel > 1.0;
+            if (u.dogfightTxtCd <= 0) { u.dogfightTxtCd = 2.4; addText(u.x, u.y - 18, 'REVERSAL!', '#38bdf8'); }
+          } else {
+            // Extend: unload straight out with AB to rebuild speed & energy
+            u.extendTimer = 1.2;
+            u.extendAng = u.angle;
+            u.afterburner = u.fuel > 1.0;
+            if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.extends = (sim[u.team].ts.extends || 0) + 1;
+            if (u.dogfightTxtCd <= 0) { u.dogfightTxtCd = 2.4; addText(u.x, u.y - 18, 'EXTEND!', '#0ea5e9'); }
+          }
+        }
+      } else {
+        u.circleTimer = Math.max(0, (u.circleTimer || 0) - dt * 1.5);
+      }
+    } else {
+      u.energy = Math.min(1.0, (u.energy ?? 1.0) + 0.35 * dt);
+      u.gLoad = Math.max(0, (u.gLoad || 0) - 45.0 * dt);
+      u.circleTimer = 0;
+    }
     const vaporAlpha = Math.min(1, Math.max(0, (turnRateActual - 0.55) / 2.0));
     for (let i = u.tipL.length - 1; i >= 0; i--) { u.tipL[i].a -= dt * 1.9; if (u.tipL[i].a <= 0) u.tipL.splice(i, 1); }
     for (let i = u.tipR.length - 1; i >= 0; i--) { u.tipR[i].a -= dt * 1.9; if (u.tipR[i].a <= 0) u.tipR.splice(i, 1); }
@@ -3898,9 +4375,9 @@ function stepSim(dt) {
         addText(u.x, u.y - 16, 'EMP STRIKE!', '#7e22ce');
         playSfx('missile');
       }
-      // v1.93 AIR MG (LEAD + INT1-4): short-range kinetic burst (<=100px, max 115px travel, 4 ammo, FR 0.25s, lead-predicted sure-hit only)
+      // v2.05 AIR MG (LEAD + INT1-4): short-range kinetic burst (<=100px, max 115px travel, 5 ammo, FR 0.20s, lead-predicted sure-hit only)
       u.mgCd = Math.max(0, (u.mgCd || 0) - dt);
-      if (u.mgAmmo > 0 && u.mgCd <= 0 && target && target.alive) {
+      if (u.mgAmmo > 0 && u.mgCd <= 0 && target && target.alive && target.state !== 'tanker_refuel' && target.state !== 'mid_capture') {
         const MG_SPD = 520;
         const tLead = Math.min(0.24, Math.hypot(target.x - u.x, target.y - u.y) / MG_SPD);
         const lx = target.x + (target.vx || 0) * tLead;
@@ -3918,7 +4395,7 @@ function stepSim(dt) {
               vx: Math.cos(lAng) * MG_SPD, vy: Math.sin(lAng) * MG_SPD,
               speed: MG_SPD, dmg: 1, life: 115 / MG_SPD, maxLife: 115 / MG_SPD
             });
-            u.mgAmmo--; u.mgCd = 0.25;
+            u.mgAmmo--; u.mgCd = 0.20;
             if (u.stats) u.stats.shotsMg = (u.stats.shotsMg || 0) + 1;
             if (sim[u.team] && sim[u.team].ts) sim[u.team].ts.shotsMg = (sim[u.team].ts.shotsMg || 0) + 1;
             u.mgFlashTimer = 0.11;
@@ -4053,7 +4530,7 @@ function stepSim(dt) {
           spawnExplosion(p.x, p.y, '#facc15', 10); if (sim.critRings) sim.critRings.push({ x: p.x, y: p.y, r: 2, maxR: 16, life: 0.18, maxLife: 0.18, color: '#fde047' });
           if (u.bulletHp <= 0) {
             u.alive = false;
-        if (gunOnlyMode) { u.respawnTimer = 10.0; u.mgFlashTimer = 0; addText(u.x, u.y - 26, 'RESPAWN 10S', '#f59e0b'); }
+            if (gunOnlyMode || isIntKey(u.role)) { u.respawnTimer = 10.0; u.mgFlashTimer = 0; addText(u.x, u.y - 26, 'RESPAWN 10S', '#f59e0b'); }
             if (p.src && p.src.isAegis) {
               if (sim[p.team] && sim[p.team].ts) sim[p.team].ts.aegisKills = (sim[p.team].ts.aegisKills || 0) + 1;
               addText(u.x, u.y - 16, 'AEGIS KILL!', '#ef4444');
@@ -4121,12 +4598,9 @@ function stepSim(dt) {
     if (t.life <= 0) sim.texts.splice(i, 1);
   }
 
-  const blueAlive = sim.units.filter(u => u.team === 'blue' && u.alive).length;
-  const redAlive = sim.units.filter(u => u.team === 'red' && u.alive).length;
-  const blueCombatAlive = sim.units.filter(u => u.team === 'blue' && u.alive && !isJammerKey(u.role) && !isSupportKey(u.role)).length;
-  const redCombatAlive = sim.units.filter(u => u.team === 'red' && u.alive && !isJammerKey(u.role) && !isSupportKey(u.role)).length;
-  const blueLost = !gunOnlyMode && (blueAlive === 0 || blueCombatAlive === 0 || sim.blue.baseHp <= 0);
-  const redLost = !gunOnlyMode && (redAlive === 0 || redCombatAlive === 0 || sim.red.baseHp <= 0);
+  // v2.05 No wipeout defeat: match ends only by HQ destruction or TIME UP
+  const blueLost = !gunOnlyMode && (sim.blue.baseHp <= 0);
+  const redLost = !gunOnlyMode && (sim.red.baseHp <= 0);
   const timeUp = !blueLost && !redLost && sim.time >= MATCH_TIME_LIMIT;
   if (blueLost || redLost || timeUp) {
     sim.finished = true;
@@ -4155,8 +4629,8 @@ function stepSim(dt) {
       reason = isDraw
         ? 'MUTUAL DESTRUCTION'
         : isWin
-          ? (sim.red.baseHp <= 0 ? 'BRAVO HQ DESTROYED' : (redAlive === 0 ? 'ALL BRAVO JETS SHOT DOWN' : 'ALL BRAVO COMBAT JETS LOST'))
-          : (sim.blue.baseHp <= 0 ? 'ALPHA HQ DESTROYED' : (blueAlive === 0 ? 'ALL ALPHA JETS SHOT DOWN' : 'ALL ALPHA COMBAT JETS LOST'));
+          ? 'BRAVO HQ DESTROYED'
+          : 'ALPHA HQ DESTROYED';
     }
     const banner = document.getElementById('result-banner');
     banner.className = `result-banner ${isDraw ? '' : (isWin ? 'win' : 'lose')}`;
@@ -4304,7 +4778,7 @@ function buildMatchLogTxt(isWin, subText, ranked, isDraw = false, timeUpLine = '
   const rHp = Math.max(0, Math.round(sim.red.baseHp)),  rMax = Math.round(sim.red.baseMaxHp);
   const lines = [
     '========================================',
-    `MATCH LOG | v1.93 | ${ts} | ${Math.round(sim.time)}s`,
+    `MATCH LOG | v2.05 | ${ts} | ${Math.round(sim.time)}s`,
     `MODE: ${bN}V${rN}${gunOnlyMode ? ' GUN ONLY' : ''} (MIRROR: ${isMirror ? 'YES' : 'NO'})`,
     `WINNER: ${isDraw ? 'DRAW' : (isWin ? 'ALPHA' : 'BRAVO')} (${subText})`,
     ...(timeUpLine ? [timeUpLine] : []),
@@ -4824,7 +5298,124 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
     ctx.restore();
   }
 
-  // Jets
+  // v2.05 Blinking small green '+' icon at top-right of jet for 2.0s after SUP drone resupply
+  for (const u of sim.units) {
+    if (!u.alive || (u.resupplyFxTimer || 0) <= 0) continue;
+    const blink = Math.sin(sim.time * 18) >= 0 ? 1.0 : 0.25;
+    const px = u.x + 11, py = u.y - 12;
+    ctx.save();
+    ctx.globalAlpha = blink;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = isDark ? '#09090b' : '#ffffff';
+    ctx.lineWidth = 3.6;
+    ctx.beginPath();
+    ctx.moveTo(px - 3.2, py); ctx.lineTo(px + 3.2, py);
+    ctx.moveTo(px, py - 3.2); ctx.lineTo(px, py + 3.2);
+    ctx.stroke();
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(px - 3.2, py); ctx.lineTo(px + 3.2, py);
+    ctx.moveTo(px, py - 3.2); ctx.lineTo(px, py + 3.2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+    // v2.05 Faint 300px range ring when SUP/JAM exits SAM DOME to dispatch/cast
+  for (const u of sim.units) {
+    if (!u.alive || !u._auxExitActive) continue;
+    const isSupU = isSupportKey(u.role);
+    const rng = isSupU ? SUP_DISPATCH_RNG : JAM_RNG;
+    const ringCol = isSupU ? '#0284c7' : '#7c3aed';
+    ctx.save();
+    ctx.strokeStyle = ringCol;
+    ctx.lineWidth = 1.1;
+    ctx.globalAlpha = 0.28;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(u.x, u.y, rng, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // v2.05 Restore Stealth Flying-Wing Loyal Wingman renderer (GCAP right echelon / KF-21 left echelon)
+  for (const u of sim.units) {
+    if (!u.alive || (u.passive !== 'drone_int' && u.passive !== 'drone_fu') || !u.wingman) continue;
+    const wm = u.wingman;
+    const isInt = u.passive === 'drone_int';
+    const col = u.team === 'blue' ? blueCol : redCol;
+    const cdVal = isInt ? (u.droneIntCd || 0) : (u.droneFuCd || 0);
+    const cdFrac = Math.max(0, Math.min(1, 1 - cdVal / 5.0));
+
+    ctx.save();
+    // Dashed data-link tether
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = 0.32;
+    ctx.lineWidth = 0.9;
+    ctx.setLineDash([2.5, 3.0]);
+    ctx.beginPath();
+    ctx.moveTo(u.x, u.y);
+    ctx.lineTo(wm.x, wm.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Faint smooth-follow trail
+    if (wm.trail && wm.trail.length > 1) {
+      ctx.strokeStyle = isDark ? '#e0f2fe' : col;
+      ctx.lineWidth = 1.0;
+      for (let i = 1; i < wm.trail.length; i++) {
+        ctx.globalAlpha = (i / wm.trail.length) * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(wm.trail[i - 1].x, wm.trail[i - 1].y);
+        ctx.lineTo(wm.trail[i].x, wm.trail[i].y);
+        ctx.stroke();
+      }
+    }
+
+    // 5.0s cooldown arc
+    ctx.globalAlpha = cdFrac >= 1 ? 0.55 : 0.35;
+    ctx.strokeStyle = cdFrac >= 1 ? (isInt ? '#38bdf8' : '#22d3ee') : (isDark ? '#64748b' : '#94a3b8');
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(wm.x, wm.y, 9.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * cdFrac);
+    ctx.stroke();
+
+    // Stealth flying-wing body
+    ctx.translate(wm.x, wm.y);
+    ctx.rotate(wm.angle);
+    ctx.globalAlpha = 0.95;
+    ctx.fillStyle = isDark ? '#0f172a' : '#f8fafc';
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.45;
+    ctx.beginPath();
+    ctx.moveTo(7.2, 0);
+    ctx.lineTo(-4.8, -6.4);
+    ctx.lineTo(-2.4, -2.0);
+    ctx.lineTo(-4.2, 0);
+    ctx.lineTo(-2.4, 2.0);
+    ctx.lineTo(-4.8, 6.4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Core sensor dot
+    ctx.fillStyle = isInt ? '#38bdf8' : '#22d3ee';
+    ctx.beginPath();
+    ctx.arc(1.2, 0, 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Firing / intercept muzzle flash
+    if (wm.fireFlash > 0) {
+      ctx.globalAlpha = Math.min(1, wm.fireFlash * 4.5);
+      ctx.fillStyle = wm.flashColor || '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(8.2, 0, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+    // Jets
   for (const u of sim.units) {
     if (!u.alive) continue;
     const col = u.team === 'blue' ? blueCol : redCol;
@@ -4873,7 +5464,7 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
       }
       ctx.restore();
     }
-    // v1.93 Toggleable Floating GUN SIGHT reticle ahead of LEAD + INT jets
+    // v2.05 Toggleable Floating GUN SIGHT reticle ahead of LEAD + INT jets
     if (ov.gunsight && (gunOnlyMode || isLeadKey(u.role) || isIntKey(u.role)) && u.mgAmmo > 0 && (u.state === 'combat' || u.state === 'returning')) {
       const sightDist = 92;
       const sx = u.x + Math.cos(u.angle) * sightDist;
@@ -5449,7 +6040,7 @@ function renderCodex(tab) {
 const UPG_DETAILS = {
   kc130:    { mech: 'Orbits the opposite runway flank (friendly airspace). Refills 1 jet at a time (2.0s orbit in the 44px green ring, untargetable while refueling) restoring FUEL, WVR, BVR, BMB, FLARE, CHAFF, BMB HP, LEAD armor & EMP STRIKE; if busy (or for BMB1/BMB2, which always RTB to the runway), jets divert to the normal runway.', syn: 'AUX FUEL POD, DRONE TURBO', cnt: 'BLITZ BOMBER (fast early HQ rush)' },
   ciws:     { mech: 'Creates a 72px point-defense dome over HQ. Automatically intercepts 1 incoming enemy GBU bomb every 1.0s (saves 50–60 HQ HP per intercept). Does not block WVR/BVR missiles.', syn: 'REINFORCED HQ, HIGH-CAP PYLONS', cnt: 'GBU-28 / Saturation bombing' },
-  aegis:    { mech: '150px HQ defense dome: INT 5 missile-intercept (0.2s FR, 2.0s rld) + WVR 4 (1.0s FR, 2.0s rld, 1.0s idle) + CIWS gun 4 (0.25s FR, 2.0s rld, 1.0s idle, sticky lock BMB>CLOSEST).', syn: 'REINFORCED HQ, IRON DOME CIWS', cnt: 'Overloading the 2.0s reload window' },
+  aegis:    { mech: '150px HQ defense dome: INT 5 missile-intercept (0.2s FR, 2.0s rld) + WVR 5 (1.0s FR, 2.0s rld, 1.0s idle) + CIWS gun 5 (0.2s FR, 2.0s rld, 1.0s idle, sticky lock BMB>CLOSEST).', syn: 'REINFORCED HQ, IRON DOME CIWS', cnt: 'Overloading the 2.0s reload window' },
   awacs:    { mech: 'Deploys an orbiting E-3 Sentry in rear airspace. Extends entire squad BVR lock range by +90px (520 → 610px; F-15EX: 600 → 690px), widens BVR firing cone by +15°, boosts BVR missile speed by +60 px/s (370 → 430 px/s; stacks with RAMJET), and adds +25% BVR Twin Salvo ×2 chance (stacks with DOUBLE-TAP & MiG-31BM).', syn: 'RAMJET MSL, DOUBLE-TAP MSL', cnt: 'RAM STEALTH, PHASED-ARRAY ECM' },
   irst:     { mech: 'WVR counterpart to AWACS E-3. Extends entire squad WVR lock range by +55px (185 → 240px), widens WVR firing cone by +15°, cuts WVR cooldown by -15%, and projects a red targeting laser beam on active WVR shots while in range (<=260px) and within the forward ±90° arc.', syn: 'DIRCM POD, THRUST VECTORING, Su-35 (+25° cone)', cnt: 'AWACS E-3 long-range kiting, AEGIS HQ SAM' },
   ecmsuite: { mech: 'Team-wide passive BVR defense pool (2/2 charges). Automatically negates up to 2 incoming BVR missiles as MISS, then reloads all 2 charges after 6.0s.', syn: 'PHASED-ARRAY ECM, RAM STEALTH, GHOST JAMMER', cnt: 'ECCM SEEKER, WVR dogfighters' },
@@ -5459,7 +6050,7 @@ const UPG_DETAILS = {
   eccm:     { mech: 'Every allied WVR/BVR missile rolls a 50% chance to pierce both squad ECM buff and jammer rings, forcing shots directly into enemy evade/CM/armor layers.', syn: 'DOUBLE-TAP MSL, RAMJET MSL, AWACS E-3', cnt: 'EXTRA CM, ADV. CM DISPENSER, RAM STEALTH' },
   pylons:   { mech: 'Adds +1 WVR missile, +1 BVR missile to all fighters, and +1 GBU bomb capacity to every LEAD and BMB sortie.', syn: 'GBU-28 BUSTER, SUPERCRUISE, KC-130 TANKER', cnt: 'IRON DOME CIWS' },
   empstrike:{ mech: 'Every armed jet (LEAD/INT) carries 1 unblockable EMP MSL fired as its first shot (reloads on RTB/KC-130). Slows target speed by -50% for 3.5s, preferring targets not already slowed.', syn: 'DOUBLE-TAP MSL, J-35, AWACS E-3', cnt: 'BMB rush & rapid rearming' },
-  tvc:      { mech: 'Adds +0.35 turn rate AND +10% miss chance against incoming WVR missiles for every allied jet.', syn: 'RAM STEALTH, WVR doctrine jets (Su-57, J-35, Su-35)', cnt: 'AWACS E-3 long-range kiting' },
+  tvc:      { mech: 'Adds +0.35 turn rate, +10% WVR missile miss chance, and grants 78% low-speed turn authority floor (TV) to every allied jet.', syn: 'RAM STEALTH, WVR doctrine jets (Su-57, J-35, Su-35)', cnt: 'AWACS E-3 long-range kiting' },
   ram:      { mech: 'Grants all allied jets an extra +15% miss chance against incoming enemy BVR missiles (stacks before CM and armor checks).', syn: 'PHASED-ARRAY ECM, EXTRA CM', cnt: 'WVR dogfighters & DOUBLE-TAP MSL' },
   cmregen:  { mech: 'Every 8.0s, airborne allied jets automatically recharge 1 Flare OR 1 Chaff (alternating), capped at their max CM capacity.', syn: 'EXTRA CM, PHASED-ARRAY ECM, AEGIS HQ SAM', cnt: 'Salvo overload (AWACS + RAMJET)' },
   crew:     { mech: 'Cuts runway rearming turnaround time from 2.0s → 1.0s, letting bombers and interceptors scramble back into combat faster.', syn: 'HIGH-CAP PYLONS, GBU-28 BUSTER', cnt: 'AEGIS HQ SAM (if bombers die early)' },
@@ -5677,7 +6268,7 @@ try {
 
 renderFormation();
 
-// --- v1.93 AI TACTICS MODAL (DOCTRINE, RTB MODE, DRAG/BUTTON TARGET PRIORITY) ---
+// --- v2.05 AI TACTICS MODAL (DOCTRINE, RTB MODE, DRAG/BUTTON TARGET PRIORITY) ---
 let tacTeam = 'blue';
 let tacSlot = 'interceptor1';
 let tacDragIdx = -1;
@@ -5798,7 +6389,7 @@ if (btnTacResetPreset) btnTacResetPreset.onclick = () => {
 };
 
 
-// --- v1.93 SAVE / LOAD ALL SETTINGS AS .TXT ---
+// --- v2.05 SAVE / LOAD ALL SETTINGS AS .TXT ---
 function buildConfigTxt() {
   const d = new Date();
   const z = n => String(n).padStart(2, '0');
@@ -5806,7 +6397,7 @@ function buildConfigTxt() {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   const lines = [
     '========================================',
-    'DOGFIGHT_RT_CONFIG | v1.93',
+    'DOGFIGHT_RT_CONFIG | v2.05',
     `SAVED_AT: ${ts}`,
     '========================================',
     `THEME=${theme}`,
@@ -5954,27 +6545,23 @@ if (btnLoadCfg && inputLoadCfg) {
 
 </script>
 <script>
-// === PWA: Service Worker & Screen Wake Lock ===
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator && document.visibilityState === 'visible') {
+        wakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
   });
-}
-let _wakeLock = null;
-async function requestScreenWakeLock() {
-  try {
-    if ('wakeLock' in navigator && document.visibilityState === 'visible') {
-      _wakeLock = await navigator.wakeLock.request('screen');
-      _wakeLock.addEventListener('release', () => { _wakeLock = null; });
-    }
-  } catch (e) {}
-}
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') requestScreenWakeLock();
-});
-document.addEventListener('pointerdown', () => {
-  if (!_wakeLock) requestScreenWakeLock();
-}, { passive: true });
+  window.addEventListener('pointerdown', requestWakeLock, { once: true });
 </script>
 </body>
 </html>
