@@ -2731,7 +2731,7 @@ function stepSim(dt) {
           sim.drones.push({ team: tm, owner: null, x: nd.x, y: nd.y, target: needAllies[di], life: 5.5 });
           if (sim[tm] && sim[tm].ts) sim[tm].ts.dronesSent++;
         }
-        addText(nd.x, nd.y - 12, nSend === 2 ? 'CTRL SUPPLY ×2!' : 'CTRL SUPPLY!', tm === 'blue' ? '#0284c7' : '#dc2626');
+        addText(nd.x, nd.y - 12, nSend === 2 ? 'CTRL SUPPLY ×2!' : 'CTRL SUPPLY!', getTeamHex(tm));
         return true;
       }
       return false;
@@ -3484,7 +3484,7 @@ function stepSim(dt) {
           u.capTimer = (md.id === 'center_kc') ? 3.0 : 2.0;
           u.capAng = Math.atan2(u.y - md.y, u.x - md.x);
           u.state = 'mid_capture';
-          addText(u.x, u.y - 16, 'CAPTURING!', u.team === 'blue' ? '#2563eb' : '#dc2626');
+          addText(u.x, u.y - 16, 'CAPTURING!', getTeamHex(u.team));
           continue;
         }
         const rAng = Math.atan2(md.y - u.y, md.x - u.x);
@@ -5167,7 +5167,7 @@ function showResultModal(isWin, subText, isDraw = false, timeUpLine = '') {
       <div class="mvp-svg">${svg}</div>
       <div class="mvp-meta">
         <div class="mvp-badge">★ MATCH ACE · ${ms.kills} KILL${ms.kills === 1 ? '' : 'S'}</div>
-        <div class="mvp-title" style="color:${teamColor};">${mvp.team.toUpperCase()} · ${mvp.id} (${mvp.roleIcon} ${mvp.roleCode})</div>
+        <div class="mvp-title" style="color:${teamColor};">${mvp.team === 'blue' ? 'ALPHA' : 'BRAVO'} · ${mvp.id} (${mvp.roleIcon} ${mvp.roleCode})</div>
         <div class="mvp-stats">${parts.join(' · ')} · ${mvp.alive ? 'SURVIVED' : 'KIA'}</div>
       </div>`;
   }
@@ -5401,7 +5401,7 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
   // v2.44 Draw 3 KC-130 capture tankers (side 2.0s · center_kc 3.0s orbit arc)
   if (!gunOnlyMode && sim.supplyNodes) {
     for (const md of sim.supplyNodes) {
-      const mCol = md.owner === 'blue' ? '#2563eb' : (md.owner === 'red' ? '#dc2626' : '#64748b');
+      const mCol = md.owner ? getTeamHex(md.owner) : '#64748b';
       ctx.save();
       ctx.strokeStyle = '#94a3b8';
       ctx.globalAlpha = 0.45;
@@ -5413,7 +5413,7 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
         if (cu) {
           const capDur = md.id === 'center_kc' ? 3.0 : 2.0;
           const prog = Math.max(0, Math.min(1, 1 - (cu.capTimer || 0) / capDur));
-          ctx.strokeStyle = cu.team === 'blue' ? '#2563eb' : '#dc2626';
+          ctx.strokeStyle = getTeamHex(cu.team);
           ctx.globalAlpha = 0.9;
           ctx.lineWidth = 2.6;
           ctx.beginPath();
@@ -5422,8 +5422,9 @@ function drawArenaWorld(w, h, bg, grid, blueCol, redCol, isDark) {
         }
       }
       ctx.restore();
-      const mFill = md.owner === 'blue' ? '#1e3a8a' : (md.owner === 'red' ? '#7f1d1d' : '#334155');
-      const mLine = md.owner === 'blue' ? '#60a5fa' : (md.owner === 'red' ? '#f87171' : '#94a3b8');
+      const mPal = md.owner ? (TEAM_PALETTES[teamColors[md.owner]] || TEAM_PALETTES[md.owner]) : null;
+      const mFill = mPal ? mPal.fillD : '#334155';
+      const mLine = mPal ? mPal.dark : '#94a3b8';
       const kcImg = getKc130Sprite(mLine, mFill);
       ctx.save();
       ctx.translate(md.x, md.y);
