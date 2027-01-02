@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dogfight-rt-v2.44.3';
+const CACHE_NAME = 'dogfight-rt-v2.45';
 const ASSETS = [
   './',
   './index.html',
